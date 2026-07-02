@@ -27,7 +27,7 @@ export default function Projects() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 id="projects-heading" className="text-3xl font-sans font-bold text-zinc-900 dark:text-white tracking-tight">
+          <h2 id="projects-heading" className="text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
             Projets & Réalisations
           </h2>
           <div className="h-1 w-12 bg-blue-600 dark:bg-blue-500 mx-auto mt-4 rounded-full" />
@@ -74,14 +74,31 @@ export default function Projects() {
                 onClick={() => setActiveProject(proj)}
               >
                 {/* Image & category badge overlay */}
-                <div className="relative overflow-hidden aspect-video bg-zinc-100 dark:bg-zinc-800">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4">
+                <div 
+                  className="relative overflow-hidden aspect-video bg-zinc-100 dark:bg-zinc-800"
+                  onClick={(e) => {
+                    if (proj.category === 'powerbi' && proj.embedUrl) {
+                      e.stopPropagation();
+                    }
+                  }}
+                >
+                  {proj.category === 'powerbi' && proj.embedUrl ? (
+                    <iframe
+                      title={proj.title}
+                      src={proj.embedUrl}
+                      className="w-full h-full border-0"
+                      allowFullScreen={true}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                  <div className="absolute top-4 left-4 z-10">
                     <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-zinc-900/80 backdrop-blur-md text-white border border-white/10">
                       {proj.category === 'web' ? 'Web' : proj.category === 'powerbi' ? 'Power BI' : 'Automatisation'}
                     </span>
@@ -118,9 +135,39 @@ export default function Projects() {
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
-                      <span>Étude de cas complète</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center justify-between mt-auto gap-2 flex-wrap">
+                      <div className="flex items-center text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
+                        <span>Voir plus de détails</span>
+                        <ArrowRight size={14} className="ml-1.5 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                      
+                      <div className="flex items-center space-x-2">
+                        {proj.id === 'web5' && proj.demo && (
+                          <a
+                            href={proj.demo}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center space-x-1 text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors font-semibold border border-emerald-500/20 dark:border-emerald-500/30 rounded-lg px-2.5 py-1 bg-emerald-50/50 dark:bg-emerald-950/20 shadow-sm"
+                          >
+                            <ExternalLink size={13} />
+                            <span>Consulter le site</span>
+                          </a>
+                        )}
+
+                        {proj.github && (
+                          <a
+                            href={proj.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center space-x-1 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors font-medium border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-1 bg-white dark:bg-zinc-900 shadow-sm"
+                          >
+                            <Github size={13} />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -159,16 +206,26 @@ export default function Projects() {
                   <X size={16} />
                 </button>
 
-                {/* Main Image Header */}
+                {/* Main Image/Iframe Header */}
                 <div className="relative aspect-video bg-zinc-100 dark:bg-zinc-800">
-                  <img
-                    src={activeProject.image}
-                    alt={activeProject.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/20 to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                  {activeProject.category === 'powerbi' && activeProject.embedUrl ? (
+                    <iframe
+                      title={activeProject.title}
+                      src={activeProject.embedUrl}
+                      className="w-full h-full border-0"
+                      allowFullScreen={true}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <img
+                      src={activeProject.image}
+                      alt={activeProject.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
                     <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-600/90 text-white border border-blue-400/20 mb-3 inline-block">
                       {activeProject.category === 'web' ? 'Web' : activeProject.category === 'powerbi' ? 'Power BI' : 'Automatisation'}
                     </span>
@@ -272,7 +329,7 @@ export default function Projects() {
                   </div>
 
                   {/* Live Power BI Embed Option */}
-                  {activeProject.embedUrl && (
+                  {activeProject.category !== 'powerbi' && activeProject.embedUrl && (
                     <div className="space-y-3 pt-6 border-t border-zinc-100 dark:border-zinc-800">
                       <div className="flex items-center justify-between">
                         <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-400">Rapport Power BI interactif</h4>
@@ -309,14 +366,18 @@ export default function Projects() {
                         <span>Consulter le code</span>
                       </a>
                     )}
-                    <a
-                      id="modal-link-demo"
-                      href={activeProject.demo}
-                      className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 w-full sm:w-auto rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold font-sans transition-colors"
-                    >
-                      <span>Voir la démonstration</span>
-                      <ExternalLink size={14} />
-                    </a>
+                    {activeProject.id === 'web5' && activeProject.demo && (
+                      <a
+                        id="modal-link-coco-site"
+                        href={activeProject.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 w-full sm:w-auto rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold font-sans transition-colors shadow-sm shadow-emerald-600/10"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Consulter le site</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Briefcase, GraduationCap, Award, Calendar, Building, ChevronRight, UserCheck } from 'lucide-react';
 import { experiences, education, certifications, resources } from '../data';
 
-type TabType = 'experiences' | 'education' | 'certifications';
+type TabType = 'experiences' | 'education';
 
 export default function Experience() {
   const [activeTab, setActiveTab] = useState<TabType>('experiences');
@@ -11,7 +11,6 @@ export default function Experience() {
   const tabItems = [
     { id: 'experiences', name: 'Expériences', icon: <Briefcase size={16} /> },
     { id: 'education', name: 'Formation', icon: <GraduationCap size={16} /> },
-    { id: 'certifications', name: 'Certifications', icon: <Award size={16} /> },
   ];
 
   return (
@@ -22,7 +21,7 @@ export default function Experience() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 id="experience-heading" className="text-3xl font-sans font-bold text-zinc-900 dark:text-white tracking-tight">
+          <h2 id="experience-heading" className="text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
             Mon Parcours Professionnel & Académique
           </h2>
           <div className="h-1 w-12 bg-blue-600 dark:bg-blue-500 mx-auto mt-4 rounded-full" />
@@ -182,46 +181,6 @@ export default function Experience() {
                           {edu.details}
                         </p>
                       )}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-
-            {activeTab === 'certifications' && (
-              <motion.div
-                key="certifications"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.25 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-              >
-                {certifications.map((cert) => (
-                  <div
-                    id={`cert-item-${cert.id}`}
-                    key={cert.id}
-                    className="p-6 rounded-2xl border border-zinc-200/50 dark:border-zinc-800/50 bg-white dark:bg-zinc-900/40 hover:shadow-md hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between group"
-                  >
-                    <div>
-                      <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-300">
-                        <Award size={18} />
-                      </div>
-                      <h3 className="text-base font-bold font-sans text-zinc-900 dark:text-white mb-1.5 leading-snug">
-                        {cert.title}
-                      </h3>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 font-sans">
-                        Délivré par <strong>{cert.issuer}</strong>
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between text-xs">
-                      <span className="font-mono font-medium text-zinc-500 dark:text-zinc-400">
-                        {cert.date}
-                      </span>
-                      <span className="font-semibold text-blue-600 dark:text-blue-400 group-hover:underline cursor-pointer">
-                        Vérifiée
-                      </span>
                     </div>
                   </div>
                 ))}

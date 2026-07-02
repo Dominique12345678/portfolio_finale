@@ -31,6 +31,7 @@ export interface Certification {
   issuer: string;
   date: string;
   credentialUrl?: string;
+  image?: string;
 }
 
 export interface Education {

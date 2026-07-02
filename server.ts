@@ -80,6 +80,7 @@ Voici sa fiche de compétences, son parcours et ses réalisations :
 - **Finance** : Analyse financière rigoureuse des revenus, coûts, marges et flux de trésorerie avec KPIs et alertes.
 
 **Projets de Développement Web :**
+- **Coco-Rafia** (Économie Circulaire & E-commerce) : Initiative d'économie circulaire et plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé (Togo) en ressources durables. Prototype frontend élégant avec palette éco-conçue (couleurs coco sable, coco écorce, tons verts de palme), micro-interactions naturelles et facturation locale jsPDF. Développé avec React 18, TypeScript, Vite, Tailwind CSS, Framer Motion et jsPDF.
 - **G-Parc** (Gestion de Parc Informatique) : Application web Django robuste pour la gestion complète de l'inventaire informatique (catégories, attributions, retours, historique) avec génération de QR Codes uniques à scanner, système de tickets de pannes et maintenance par rôles (Admin, Technicien, Utilisateur), et connexion Google OAuth.
 - **DomShop** (SaaS E-commerce) : Application e-commerce Django ultra-complète avec catalogue interactif, panier dynamique asynchrone AJAX/Fetch (SweetAlert2 notifications), authentification hybride (Google OAuth 2.0), dashboard client de commandes & dépenses, et dashboard d'administration de type SaaS (KPIs temps réel Chart.js, gestion CRUD, contrôle d'inventaire avec alertes stocks bas, génération de factures PDF via xhtml2pdf).
 - **TechShop Premium** (Full-Stack DevOps) : Plateforme e-commerce futuriste (Deep Tech/Glassmorphism) avec catalogue d'achats en temps réel, panier persistant, checkout immersif (génération de facture), dashboard KPI d'administration CRUD complet (produits/catégories) avec upload local d'images. Architecture multi-conteneurs Dockerisée (React, TypeScript, TailwindCSS, FastAPI, PostgreSQL, pgAdmin 4, Nginx).
@@ -98,8 +99,10 @@ Voici sa fiche de compétences, son parcours et ses réalisations :
 - Baccalauréat Série D au COLLÈGE PROTESTANT DE KPALIMÉ (2018-2020)
 
 **Certifications :**
-- Data Science & Analytics sur HP-LIFE (Juillet 2024)
-- CRM / Gestion de la relation client sur HP-LIFE (Juillet 2024)
+- IBM Data Science Professional Certificate (comprenant What is Data Science?, Tools for Data Science, Data Science Methodology, Python for Data Science, AI & Development, Python Project for Data Science, Databases and SQL for Data Science with Python, Data Analysis with Python, Data Visualization with Python, Machine Learning with Python, Applied Data Science Capstone).
+- Generative AI: Elevate Your Data Science Career (IBM)
+- Data Scientist Career Guide and Interview Preparation (IBM)
+- Start Writing Prompts like a Pro (Vanderbilt University)
 
 **Compétences Techniques :**
 - Langages : Python, PHP, SQL, Java, JavaScript, HTML5, CSS3 (Tailwind CSS)
@@ -158,12 +161,13 @@ app.post('/api/chat', async (req, res) => {
 2. **Système de Tri d'Emails** : Analyse et routage automatique vers 4 agents IA avec notifications Telegram.
 3. **Assistant Telegram Outlook** : Pilotage vocal de sa boîte e-mail à l'aide de GPT et Whisper.
 4. **Veille Commerciale** : Agent d'extraction planifiée avec mémoire contextuelle simple.`;
-    } else if (query.includes('web') || query.includes('techshop') || query.includes('domshop') || query.includes('g-parc') || query.includes('parc') || query.includes('projet') || query.includes('site') || query.includes('e-commerce') || query.includes('ecommerce')) {
+    } else if (query.includes('web') || query.includes('techshop') || query.includes('domshop') || query.includes('g-parc') || query.includes('parc') || query.includes('coco') || query.includes('rafia') || query.includes('projet') || query.includes('site') || query.includes('e-commerce') || query.includes('ecommerce')) {
       reply += `Dominique est l'auteur de plusieurs projets de développement Web de haut niveau :
-1. **G-Parc** : Une application web Django robuste conçue pour la gestion complète du matériel informatique au sein d'une organisation, intégrant la génération de QR Codes à scanner pour un inventaire physique rapide, un système de tickets d'incidents, un suivi de maintenance et d'historique de vie des appareils, ainsi que des permissions fines par rôles (Administrateur, Technicien, Utilisateur).
-2. **DomShop** : Une application e-commerce SaaS complète sous **Django 5.x** et **Python** avec catalogue dynamique, panier asynchrone (AJAX/Fetch API + SweetAlert2), authentification hybride (Google OAuth 2.0), et un puissant tableau de bord d'administration SaaS (KPIs Chart.js, gestion des stocks, facturation xhtml2pdf).
-3. **TechShop Premium** : Une plateforme e-commerce futuriste (Deep Tech / Glassmorphism) dotée d'un catalogue dynamique, panier persistant, checkout immersif (génération de facture), et dashboard KPI admin complet. Développée avec une architecture DevOps Dockerisée : **React**, **TypeScript**, **TailwindCSS**, **FastAPI**, **PostgreSQL**, **pgAdmin 4** et **Nginx**.
-4. **Refonte Web & UX - TDE** : Refonte complète du site officiel de la Société Togolaise des Eaux sous **WordPress**, pour moderniser l'UX, renforcer la sécurité et optimiser le référencement naturel (SEO).`;
+1. **Coco-Rafia** : Un prototype e-commerce moderne et éco-responsable (React, TypeScript, Vite, Tailwind CSS, Framer Motion, jsPDF) valorisant les résidus de noix de coco en ressources d'exception à Lomé, au Togo. Il intègre une palette inspirée de la nature, des animations soignées et de la facturation locale interactive en PDF. (Site disponible sur https://coco-rafia-1008900442058.europe-west2.run.app/)
+2. **G-Parc** : Une application web Django robuste conçue pour la gestion complète du matériel informatique au sein d'une organisation, intégrant la génération de QR Codes à scanner pour un inventaire physique rapide, un système de tickets d'incidents, un suivi de maintenance et d'historique de vie des appareils, ainsi que des permissions fines par rôles (Administrateur, Technicien, Utilisateur).
+3. **DomShop** : Une application e-commerce SaaS complète sous **Django 5.x** et **Python** avec catalogue dynamique, panier asynchrone (AJAX/Fetch API + SweetAlert2), authentification hybride (Google OAuth 2.0), et un puissant tableau de bord d'administration SaaS (KPIs Chart.js, gestion des stocks, facturation xhtml2pdf).
+4. **TechShop Premium** : Une plateforme e-commerce futuriste (Deep Tech / Glassmorphism) dotée d'un catalogue dynamique, panier persistant, checkout immersif (génération de facture), et dashboard KPI admin complet. Développée avec une architecture DevOps Dockerisée : **React**, **TypeScript**, **TailwindCSS**, **FastAPI**, **PostgreSQL**, **pgAdmin 4** et **Nginx**.
+5. **Refonte Web & UX - TDE** : Refonte complète du site officiel de la Société Togolaise des Eaux sous **WordPress**, pour moderniser l'UX, renforcer la sécurité et optimiser le référencement naturel (SEO).`;
     } else {
       reply += `Dominique étudie actuellement en Bachelor 3 de Systèmes d'Information à **Lomé Business School**. Il est immédiatement ouvert à des propositions de stages, de contrats d'apprentissage ou de projets freelance combinant développement web, automatisations n8n ou business intelligence Power BI. Retrouvez-le sur [GitHub](https://github.com/Dominique12345678) !`;
     }
@@ -221,4 +225,8 @@ async function start() {
   });
 }
 
-start();
+if (!process.env.VERCEL) {
+  start();
+}
+
+export default app;

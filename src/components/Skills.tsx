@@ -84,7 +84,7 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 id="skills-heading" className="text-3xl font-sans font-bold text-zinc-900 dark:text-white tracking-tight">
+          <h2 id="skills-heading" className="text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
             Compétences Techniques
           </h2>
           <div className="h-1 w-12 bg-blue-600 dark:bg-blue-500 mx-auto mt-4 rounded-full" />
@@ -107,7 +107,7 @@ export default function Skills() {
               id={`skill-cat-${catIdx}`}
               key={catIdx}
               variants={itemVariants}
-              className="p-6 sm:p-8 rounded-2xl border border-zinc-200/50 dark:border-zinc-800/50 bg-zinc-50/30 dark:bg-zinc-900/20 backdrop-blur-sm"
+              className="p-6 sm:p-8 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/50 bg-zinc-50/80 dark:bg-zinc-900/20 backdrop-blur-sm"
             >
               {/* Category Title Header */}
               <div className="flex items-center space-x-3 mb-6">

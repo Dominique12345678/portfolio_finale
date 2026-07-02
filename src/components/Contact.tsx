@@ -60,7 +60,7 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 id="contact-heading" className="text-3xl font-sans font-bold text-zinc-900 dark:text-white tracking-tight">
+          <h2 id="contact-heading" className="text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
             Me Contacter & Collaborer
           </h2>
           <div className="h-1 w-12 bg-blue-600 dark:bg-blue-500 mx-auto mt-4 rounded-full" />

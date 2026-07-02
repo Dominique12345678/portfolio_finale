@@ -71,17 +71,115 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    id: 'cert1',
-    title: 'Data Science & Analytics',
-    issuer: 'HP-LIFE',
-    date: 'Juillet 2024',
+    id: 'ibm-ds-prof',
+    title: 'IBM Data Science Professional Certificate',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/IBM Data Science Professional Certificate.png',
     credentialUrl: '#'
   },
   {
-    id: 'cert2',
-    title: 'Gestion de la Relation Client (CRM)',
-    issuer: 'HP-LIFE',
-    date: 'Juillet 2024',
+    id: 'applied-ds-capstone',
+    title: 'Applied Data Science Capstone',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Applied Data Science Capstone.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'ml-python',
+    title: 'Machine Learning with Python',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Machine Learning with Python.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'data-viz-python',
+    title: 'Data Visualization with Python',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Data Visualization with Python.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'data-analysis-python',
+    title: 'Data Analysis with Python',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Data Analysis with Python.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'db-sql-python',
+    title: 'Databases and SQL for Data Science with Python',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Databases and SQL for Data Science with Python.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'python-project-ds',
+    title: 'Python Project for Data Science',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Python Project for Data Science.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'python-ds-ai',
+    title: 'Python for Data Science, AI & Development',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Python for Data Science, AI & Development.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'ds-methodology',
+    title: 'Data Science Methodology',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Data Science Methodology.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'tools-ds',
+    title: 'Tools for Data Science',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Tools for Data Science.jpg',
+    credentialUrl: '#'
+  },
+  {
+    id: 'what-is-ds',
+    title: 'What is Data Science?',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/What is Data Science.jpg',
+    credentialUrl: '#'
+  },
+  {
+    id: 'gen-ai-elevate-ds',
+    title: 'Generative AI: Elevate Your Data Science Career',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/GenerativeAIElevateYourDataScienceCareer.jpg',
+    credentialUrl: '#'
+  },
+  {
+    id: 'ds-career-guide',
+    title: 'Data Scientist Career Guide and Interview Preparation',
+    issuer: 'IBM',
+    date: '2024',
+    image: '/images/Data Scientist Career Guide and Interview Preparation.png',
+    credentialUrl: '#'
+  },
+  {
+    id: 'writing-prompts-pro',
+    title: 'Start Writing Prompts like a Pro',
+    issuer: 'Vanderbilt University',
+    date: '2024',
+    image: '/images/Start Writing Prompts like a Pro.png',
     credentialUrl: '#'
   }
 ];
@@ -263,6 +361,32 @@ export const projects: Project[] = [
   },
 
   // --- WEB PROJECTS ---
+  {
+    id: 'web5',
+    title: 'Coco-Rafia',
+    category: 'web',
+    description: "Initiative d'économie circulaire et plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé, au Togo (prototype frontend).",
+    longDescription: "Coco-Rafia est une initiative d'économie circulaire et une plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé, au Togo. À Lomé, des milliers de noix de coco sont consommées quotidiennement pour leur eau fraîche, laissant derrière elles des montagnes de coques fibreuses encombrant les rues et bouchant les réseaux d'assainissement urbains. Coco-Rafia résout ce défi environnemental en transformant ces résidus en ressources durables d'exception.",
+    image: '/images/coco-rafia.jpg',
+    technologies: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Lucide-React', 'jsPDF'],
+    difficulty: "Création d'un design écologique et immersif inspiré de la nature (couleurs coco sable, coco écorce, tons verts de palme), de micro-interactions élégantes et d'une facture locale dynamique au format PDF.",
+    solution: "Utilisation de React 18 avec TypeScript et Vite pour une robustesse applicative, intégration de Framer Motion pour des animations naturelles et fluides, et intégration de jsPDF pour l'impression locale de reçus de commande.",
+    steps: [
+      "Sensibilisation & Valorisation : Présentation du concept et sensibilisation à la problématique environnementale des déchets de coco à Lomé en s'appuyant sur l'économie circulaire.",
+      "Catalogue Éco-responsable : Découverte des produits durables transformés à partir de coques fibreuses (objets d'artisanat, charbon actif, terreau de coco).",
+      "Facturation Locale : Intégration de jsPDF pour générer et télécharger instantanément des reçus et factures d'achat directement dans le navigateur.",
+      "Design Nature & Fluide : Palette inspirée de la nature (tons de sable, écorce, vert palme) animée avec Framer Motion pour une immersion totale."
+    ],
+    impacts: [
+      "✓ Réduction des déchets urbains : Valorisation des coques fibreuses qui encombrent d'ordinaire les rues et égouts de Lomé.",
+      "✓ Économie Circulaire Locale : Création de valeur ajoutée à partir de déchets en mobilisant l'artisanat et l'industrie verte togolaise.",
+      "✓ Zéro Dépendance Serveur : Prototype frontend ultra-rapide et autonome avec génération de factures PDF côté client.",
+      "✓ Design Inspirant & Vert : Sensibilisation des utilisateurs grâce à une identité de marque forte et une esthétique éco-conçue."
+    ],
+    featured: true,
+    github: 'https://github.com/Dominique12345678/coco-rafia',
+    demo: 'https://coco-rafia-1008900442058.europe-west2.run.app/'
+  },
   {
     id: 'web4',
     title: 'G-Parc : Gestion de Parc Informatique',

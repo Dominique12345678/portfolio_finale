@@ -22,9 +22,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
 
   const navLinks = [
     { name: 'Accueil', href: '#home' },
-    { name: 'À propos', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Compétences', href: '#skills' },
+    { name: 'Certifications', href: '#certifications' },
     { name: 'Parcours', href: '#experience' },
     { name: 'Projets', href: '#projects' },
     { name: 'Contact', href: '#contact' },
@@ -82,13 +80,6 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
               >
                 {darkMode ? <Sun size={18} /> : <Moon size={18} />}
               </button>
-              <a
-                id="nav-cta-desktop"
-                href="#contact"
-                className="px-4 py-1.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white dark:hover:text-white transition-all duration-200"
-              >
-                Recruter
-              </a>
             </div>
           </div>
 
