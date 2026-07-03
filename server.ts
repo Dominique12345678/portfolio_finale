@@ -118,6 +118,50 @@ Voici sa fiche de compétences, son parcours et ses réalisations :
 - Indique toujours ses vrais liens de réseaux sociaux s'ils sont demandés : GitHub (https://github.com/Dominique12345678) et LinkedIn (https://www.linkedin.com/in/yao-dominique-koto-449b3b296).
 `;
 
+function getFallbackReply(userMessage: string): string {
+  let reply = "Bonjour ! Je suis ravi de vous aider. ";
+  const query = userMessage.toLowerCase();
+  
+  if (query.includes('contact') || query.includes('téléphone') || query.includes('email') || query.includes('adresse') || query.includes('écrire') || query.includes('ecrire')) {
+    reply += `Vous pouvez contacter KOTO Yao Dominique par email à **dominique.koto@lomebs.com**, ou par téléphone au **+228 91 69 69 23** / **+228 97 26 68 10**. Retrouvez-le aussi sur [LinkedIn](https://www.linkedin.com/in/yao-dominique-koto-449b3b296) et [GitHub](https://github.com/Dominique12345678).`;
+  } else if (query.includes('competence') || query.includes('compétence') || query.includes('technique') || query.includes('sait faire') || query.includes('langage')) {
+    reply += `Dominique maîtrise un ensemble complet de technologies :
+- **Automatisation & IA :** Expertise sur **n8n** (workflows complexes, agents IA autonomes) et **Botpress** (chatbots).
+- **Business Intelligence :** Création de tableaux de bord décisionnels avancés sous **Power BI** et analyse de données avec Excel ou Pandas.
+- **Développement Web :** Maîtrise de JavaScript, Python (Django), PHP (Laravel), HTML5/CSS3 (Tailwind) et WordPress.`;
+  } else if (query.includes('experience') || query.includes('expérience') || query.includes('travail') || query.includes('stage') || query.includes('kya')) {
+    reply += `Voici ses principales expériences professionnelles :
+1. **KYA-Energy-Group** (2025) : Assistant Développeur - Conception d'un système intelligent de veille commerciale via **n8n** et Python.
+2. **Tod'Aérs Global Network** (2025) : Assistant Project Manager.
+3. **DSI de la TDE** (2024) : Assistant Développeur - Refonte complète du site web officiel sous WordPress.`;
+  } else if (query.includes('powerbi') || query.includes('power bi') || query.includes('dashboard') || query.includes('tableau de bord')) {
+    reply += `Dominique a conçu plusieurs tableaux de bord Power BI d'un niveau d'excellence remarquable :
+1. **Challenge Novembre** : Tableau de bord de suivi de performance de l'entreprise.
+2. **Challenge Septembre** : Analyse comparative robuste.
+3. **Devoir PowerBI** : Aide à la décision d'analyse sectorielle.
+4. **Dominique PowerBI** : Synthèse d'indicateurs de KPIs.
+5. **Finance** : Modèle d'analyse de marges, de trésorerie et de coûts financiers.
+
+*Note : Ces tableaux de bord sont d'ailleurs directement interactifs et jouables dans la section **Projets** de ce portfolio !*`;
+  } else if (query.includes('n8n') || query.includes('automatisation') || query.includes('ia') || query.includes('email') || query.includes('telegram')) {
+    reply += `Dominique a implémenté 4 flux d'automatisations phares :
+1. **Agent IA Vocal d'Emails** : Commande vocale couplée à Gemini et Gmail.
+2. **Système de Tri d'Emails** : Analyse et routage automatique vers 4 agents IA avec notifications Telegram.
+3. **Assistant Telegram Outlook** : Pilotage vocal de sa boîte e-mail à l'aide de GPT et Whisper.
+4. **Veille Commerciale** : Agent d'extraction planifiée avec mémoire contextuelle simple.`;
+  } else if (query.includes('web') || query.includes('techshop') || query.includes('domshop') || query.includes('g-parc') || query.includes('parc') || query.includes('coco') || query.includes('rafia') || query.includes('projet') || query.includes('site') || query.includes('e-commerce') || query.includes('ecommerce')) {
+    reply += `Dominique est l'auteur de plusieurs projets de développement Web de haut niveau :
+1. **Coco-Rafia** : Un prototype e-commerce moderne et éco-responsable (React, TypeScript, Vite, Tailwind CSS, Framer Motion, jsPDF) valorisant les résidus de noix de coco en ressources d'exception à Lomé, au Togo. (Site disponible sur https://coco-rafia-1008900442058.europe-west2.run.app/)
+2. **G-Parc** : Une application web Django robuste conçue pour la gestion complète du matériel informatique au sein d'une organisation, intégrant la génération de QR Codes à scanner pour un inventaire physique rapide, un système de tickets d'incidents, un suivi de maintenance et d'historique de vie des appareils, ainsi que des permissions fines par rôles (Administrateur, Technicien, Utilisateur).
+3. **DomShop** : Une application e-commerce SaaS complète sous **Django 5.x** et **Python** avec catalogue dynamique, panier asynchrone (AJAX/Fetch API + SweetAlert2), authentification hybride (Google OAuth 2.0), et un puissant tableau de bord d'administration SaaS (KPIs Chart.js, gestion des stocks, facturation xhtml2pdf).
+4. **TechShop Premium** : Une plateforme e-commerce futuriste (Deep Tech / Glassmorphism) dotée d'un catalogue dynamique, panier persistant, checkout immersif (génération de facture), et dashboard KPI admin complet. Développée avec une architecture DevOps Dockerisée : **React**, **TypeScript**, **TailwindCSS**, **FastAPI**, **PostgreSQL**, **pgAdmin 4** et **Nginx**.
+5. **Refonte Web & UX - TDE** : Refonte complète du site officiel de la Société Togolaise des Eaux sous **WordPress**, pour moderniser l'UX, renforcer la sécurité et optimiser le référencement naturel (SEO).`;
+  } else {
+    reply += `Dominique étudie actuellement en Bachelor 3 de Systèmes d'Information à **Lomé Business School**. Il est immédiatement ouvert à des propositions de stages, de contrats d'apprentissage ou de projets freelance combinant développement web, automatisations n8n ou business intelligence Power BI. Retrouvez-le sur [GitHub](https://github.com/Dominique12345678) !`;
+  }
+  return reply;
+}
+
 app.post('/api/chat', async (req, res) => {
   const { messages } = req.body;
   if (!messages || !Array.isArray(messages)) {
@@ -131,47 +175,7 @@ app.post('/api/chat', async (req, res) => {
 
   // Fallback if Gemini client is not initialized
   if (!ai) {
-    let reply = "Bonjour ! Je suis ravi de vous aider. ";
-    const query = userMessage.toLowerCase();
-    
-    if (query.includes('contact') || query.includes('téléphone') || query.includes('email') || query.includes('adresse')) {
-      reply += `Vous pouvez contacter KOTO Yao Dominique par email à **dominique.koto@lomebs.com**, ou par téléphone au **+228 91 69 69 23** / **+228 97 26 68 10**. Retrouvez-le aussi sur [LinkedIn](https://www.linkedin.com/in/yao-dominique-koto-449b3b296) et [GitHub](https://github.com/Dominique12345678).`;
-    } else if (query.includes('competence') || query.includes('compétence') || query.includes('technique') || query.includes('sait faire') || query.includes('langage')) {
-      reply += `Dominique maîtrise un ensemble complet de technologies :
-- **Automatisation & IA :** Expertise sur **n8n** (workflows complexes, agents IA autonomes) et **Botpress** (chatbots).
-- **Business Intelligence :** Création de tableaux de bord décisionnels avancés sous **Power BI** et analyse de données avec Excel ou Pandas.
-- **Développement Web :** Maîtrise de JavaScript, Python (Django), PHP (Laravel), HTML5/CSS3 (Tailwind) et WordPress.`;
-    } else if (query.includes('experience') || query.includes('expérience') || query.includes('travail') || query.includes('stage') || query.includes('kya')) {
-      reply += `Voici ses principales expériences professionnelles :
-1. **KYA-Energy-Group** (2025) : Assistant Développeur - Conception d'un système intelligent de veille commerciale via **n8n** et Python.
-2. **Tod'Aérs Global Network** (2025) : Assistant Project Manager.
-3. **DSI de la TDE** (2024) : Assistant Développeur - Refonte complète du site web officiel sous WordPress.`;
-    } else if (query.includes('powerbi') || query.includes('power bi') || query.includes('dashboard') || query.includes('tableau de bord')) {
-      reply += `Dominique a conçu plusieurs tableaux de bord Power BI d'un niveau d'excellence remarquable :
-1. **Challenge Novembre** : Tableau de bord de suivi de performance de l'entreprise.
-2. **Challenge Septembre** : Analyse comparative robuste.
-3. **Devoir PowerBI** : Aide à la décision d'analyse sectorielle.
-4. **Dominique PowerBI** : Synthèse d'indicateurs de KPIs.
-5. **Finance** : Modèle d'analyse de marges, de trésorerie et de coûts financiers.
-
-*Note : Ces tableaux de bord sont d'ailleurs directement interactifs et jouables dans la section **Projets** de ce portfolio !*`;
-    } else if (query.includes('n8n') || query.includes('automatisation') || query.includes('ia') || query.includes('email') || query.includes('telegram')) {
-      reply += `Dominique a implémenté 4 flux d'automatisations phares :
-1. **Agent IA Vocal d'Emails** : Commande vocale couplée à Gemini et Gmail.
-2. **Système de Tri d'Emails** : Analyse et routage automatique vers 4 agents IA avec notifications Telegram.
-3. **Assistant Telegram Outlook** : Pilotage vocal de sa boîte e-mail à l'aide de GPT et Whisper.
-4. **Veille Commerciale** : Agent d'extraction planifiée avec mémoire contextuelle simple.`;
-    } else if (query.includes('web') || query.includes('techshop') || query.includes('domshop') || query.includes('g-parc') || query.includes('parc') || query.includes('coco') || query.includes('rafia') || query.includes('projet') || query.includes('site') || query.includes('e-commerce') || query.includes('ecommerce')) {
-      reply += `Dominique est l'auteur de plusieurs projets de développement Web de haut niveau :
-1. **Coco-Rafia** : Un prototype e-commerce moderne et éco-responsable (React, TypeScript, Vite, Tailwind CSS, Framer Motion, jsPDF) valorisant les résidus de noix de coco en ressources d'exception à Lomé, au Togo. Il intègre une palette inspirée de la nature, des animations soignées et de la facturation locale interactive en PDF. (Site disponible sur https://coco-rafia-1008900442058.europe-west2.run.app/)
-2. **G-Parc** : Une application web Django robuste conçue pour la gestion complète du matériel informatique au sein d'une organisation, intégrant la génération de QR Codes à scanner pour un inventaire physique rapide, un système de tickets d'incidents, un suivi de maintenance et d'historique de vie des appareils, ainsi que des permissions fines par rôles (Administrateur, Technicien, Utilisateur).
-3. **DomShop** : Une application e-commerce SaaS complète sous **Django 5.x** et **Python** avec catalogue dynamique, panier asynchrone (AJAX/Fetch API + SweetAlert2), authentification hybride (Google OAuth 2.0), et un puissant tableau de bord d'administration SaaS (KPIs Chart.js, gestion des stocks, facturation xhtml2pdf).
-4. **TechShop Premium** : Une plateforme e-commerce futuriste (Deep Tech / Glassmorphism) dotée d'un catalogue dynamique, panier persistant, checkout immersif (génération de facture), et dashboard KPI admin complet. Développée avec une architecture DevOps Dockerisée : **React**, **TypeScript**, **TailwindCSS**, **FastAPI**, **PostgreSQL**, **pgAdmin 4** et **Nginx**.
-5. **Refonte Web & UX - TDE** : Refonte complète du site officiel de la Société Togolaise des Eaux sous **WordPress**, pour moderniser l'UX, renforcer la sécurité et optimiser le référencement naturel (SEO).`;
-    } else {
-      reply += `Dominique étudie actuellement en Bachelor 3 de Systèmes d'Information à **Lomé Business School**. Il est immédiatement ouvert à des propositions de stages, de contrats d'apprentissage ou de projets freelance combinant développement web, automatisations n8n ou business intelligence Power BI. Retrouvez-le sur [GitHub](https://github.com/Dominique12345678) !`;
-    }
-    
+    const reply = getFallbackReply(userMessage);
     return res.json({ text: reply });
   }
 
@@ -198,8 +202,10 @@ app.post('/api/chat', async (req, res) => {
 
     return res.json({ text: response.text || "Désolé, je n'ai pas pu formuler de réponse." });
   } catch (error: any) {
-    console.error('Gemini API Error:', error);
-    return res.status(500).json({ error: 'Une erreur est survenue lors de la communication avec l\'assistant IA.' });
+    console.error('Gemini API Error, falling back to simulated engine:', error);
+    // Graceful fallback to local simulation instead of throwing a 500
+    const reply = getFallbackReply(userMessage);
+    return res.json({ text: reply });
   }
 });
 
