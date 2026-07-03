@@ -232,7 +232,7 @@ export default function Hero() {
                 id="hero-title"
                 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-[1.1] sm:leading-none"
               >
-                Hello, I'm{' '}
+                Bonjour, je suis{' '}
                 <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-400 block sm:inline">
                   {personalInfo.name}
                 </span>

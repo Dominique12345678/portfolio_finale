@@ -111,6 +111,12 @@ export default function Projects() {
                     <h3 className="text-base font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {proj.title}
                     </h3>
+                    {proj.category === 'powerbi' && (
+                      <div className="flex items-start space-x-1.5 text-[11px] font-sans font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 rounded-lg">
+                        <AlertCircle size={14} className="flex-shrink-0 mt-0.5" />
+                        <span>Compte professionnel/scolaire Power BI requis pour visualiser.</span>
+                      </div>
+                    )}
                     <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans line-clamp-3">
                       {proj.description}
                     </p>
@@ -155,7 +161,7 @@ export default function Projects() {
                           </a>
                         )}
 
-                        {proj.github && (
+                        {proj.github && proj.category !== 'automation' && (
                           <a
                             href={proj.github}
                             target="_blank"
@@ -237,6 +243,17 @@ export default function Projects() {
 
                  {/* Body Content */}
                 <div className="p-6 sm:p-8 space-y-6">
+                  {activeProject.category === 'powerbi' && (
+                    <div className="flex items-start space-x-2.5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400">
+                      <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
+                      <div className="text-xs font-sans space-y-1">
+                        <p className="font-semibold">Compte Power BI requis</p>
+                        <p className="text-amber-700/90 dark:text-amber-400/80 leading-relaxed">
+                          Pour interagir avec ce tableau de bord interactif en direct, vous devez posséder un compte professionnel ou d'établissement Power BI (Microsoft) et être connecté.
+                        </p>
+                      </div>
+                    </div>
+                  )}
                   {/* Summary Description */}
                   <div className="space-y-2">
                     <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-400">Présentation</h4>
@@ -354,7 +371,7 @@ export default function Projects() {
 
                   {/* External Links */}
                   <div className="pt-6 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row items-center gap-3">
-                    {activeProject.github && (
+                    {activeProject.github && activeProject.category !== 'automation' && (
                       <a
                         id="modal-link-github"
                         href={activeProject.github}
