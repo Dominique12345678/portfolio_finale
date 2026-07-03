@@ -209,21 +209,6 @@ export default function Hero() {
           
           {/* Left Column: Direct and High Impact Copywriting */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            
-            {/* Status Badge */}
-            <motion.div
-              id="status-badge"
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-500/8 border border-blue-500/15 dark:border-blue-400/10 text-blue-700 dark:text-blue-400 text-[11px] font-mono font-bold tracking-wider backdrop-blur-sm shadow-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>DISPONIBLE • LOMÉ, TOGO</span>
-            </motion.div>
 
             {/* Main Title inspired by the uploaded mockup */}
             <div className="space-y-2">
