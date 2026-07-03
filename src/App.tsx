@@ -35,9 +35,9 @@ export default function App() {
       {/* Main structured portfolio modules */}
       <main>
         <Hero />
+        <Projects />
         <Certifications />
         <Experience />
-        <Projects />
         <Contact />
       </main>
 

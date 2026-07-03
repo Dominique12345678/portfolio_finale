@@ -10,9 +10,9 @@ export default function Projects() {
 
   const categories = [
     { id: 'all', label: 'Tous' },
-    { id: 'automation', label: 'Automatisations n8n & IA' },
-    { id: 'powerbi', label: 'Tableaux de bord Power BI' },
     { id: 'web', label: 'Développement Web' },
+    { id: 'powerbi', label: 'Tableaux de bord Power BI' },
+    { id: 'automation', label: 'Automatisations n8n & IA' },
   ];
 
   const filteredProjects = selectedCategory === 'all'

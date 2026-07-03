@@ -35,10 +35,9 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
   
   const words = [
-    'Automation Developer',
-    'Data Science Specialist',
-    'Generative AI Architect',
-    'Fullstack Web Engineer'
+    'Web Developer',
+    'Data Analyst',
+    'n8n Automation Developer'
   ];
 
   // Typing speed configuration

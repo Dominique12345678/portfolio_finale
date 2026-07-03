@@ -75,7 +75,7 @@ export default function Footer() {
 
         {/* Copyright info */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-[11px] text-zinc-500">
-          <p>© {new Date().getFullYear()} KOTO Yao Dominique. Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} Yao Dominique KOTO. Tous droits réservés.</p>
           <p className="flex items-center space-x-1">
             <span>Conçu avec</span>
             <Heart size={10} className="text-red-500 fill-red-500" />
