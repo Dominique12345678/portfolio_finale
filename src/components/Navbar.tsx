@@ -25,6 +25,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
     { name: 'Certifications', href: '#certifications' },
     { name: 'Parcours', href: '#experience' },
     { name: 'Projets', href: '#projects' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (

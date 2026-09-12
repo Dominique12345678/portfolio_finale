@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Certifications from './components/Certifications';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ChatBot from './components/ChatBot';
 
@@ -37,6 +38,7 @@ export default function App() {
         <Projects />
         <Certifications />
         <Experience />
+        <Contact />
       </main>
 
       {/* Standard footer and AI Chatbot helper */}
