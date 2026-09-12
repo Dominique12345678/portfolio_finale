@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <!-- Modern glowing hexagon -->
+  <polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="#090d10" stroke="url(#grad)" stroke-width="6" stroke-linejoin="round" />
+  <!-- Monogram D and K representing Dominique Koto with minimalist geometric lines -->
+  <path d="M36,35 L36,65" fill="none" stroke="url(#grad)" stroke-width="7" stroke-linecap="round" />
+  <path d="M36,35 C46,35 48,42 48,50 C48,58 46,65 36,65" fill="none" stroke="url(#grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M48,50 L58,35 M48,50 L58,65" fill="none" stroke="url(#grad)" stroke-width="7" stroke-linecap="round" />
+</svg>

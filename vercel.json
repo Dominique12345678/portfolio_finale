@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/google1d8498b22536e731.html", "destination": "/google1d8498b22536e731.html" },
+    { "source": "/favicon.svg", "destination": "/favicon.svg" },
+    { "source": "/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/images/:path*", "destination": "/images/:path*" },
+    { "source": "/cv/:path*", "destination": "/cv/:path*" },
+    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/((?!api|assets|images|cv|sitemap.xml|robots.txt|google1d8498b22536e731.html|favicon.svg|favicon.ico).*)", "destination": "/index.html" }
+  ]
+}

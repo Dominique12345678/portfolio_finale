@@ -1,0 +1,6 @@
+{
+  "name": "Portfolio Professionnel",
+  "description": "Un portfolio moderne, performant et élégant inspiré par le design de Vercel, Stripe et Apple, conçu avec React, TypeScript, Tailwind CSS et Framer Motion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
