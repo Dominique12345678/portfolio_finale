@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   category: 'web' | 'nocode' | 'automation' | 'powerbi';
   description: string;
-  image: string;
+  image?: string;
   technologies: string[];
   difficulty: string;
   solution: string;

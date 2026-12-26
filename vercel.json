@@ -8,8 +8,9 @@
     { "source": "/favicon.ico", "destination": "/favicon.ico" },
     { "source": "/assets/:path*", "destination": "/assets/:path*" },
     { "source": "/images/:path*", "destination": "/images/:path*" },
+    { "source": "/videos/:path*", "destination": "/videos/:path*" },
     { "source": "/cv/:path*", "destination": "/cv/:path*" },
     { "source": "/api/:path*", "destination": "/api/:path*" },
-    { "source": "/((?!api|assets|images|cv|sitemap.xml|robots.txt|google1d8498b22536e731.html|favicon.svg|favicon.ico).*)", "destination": "/index.html" }
+    { "source": "/((?!api|assets|images|videos|cv|sitemap.xml|robots.txt|google1d8498b22536e731.html|favicon.svg|favicon.ico).*)", "destination": "/index.html" }
   ]
 }

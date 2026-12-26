@@ -4,13 +4,13 @@ export const personalInfo = {
   name: 'Yao Dominique KOTO',
   title: 'Développeur Web & Spécialiste No-Code / IA',
   bio: "Étudiant en Systèmes d'Information, je suis animé par une forte passion pour la programmation, l'automatisation, l'intelligence artificielle et la résolution de problèmes. Je prends plaisir à concevoir des solutions performantes et à développer des outils intelligents répondant à des besoins concrets.",
-  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=300&h=300&q=80', // Beautiful high-quality placeholder for a professional profile
+  avatar: '/images/profil.webp',
   phone: '+228 91 69 69 23 / 97 26 68 10',
   email: 'kotoyaodominique@gmail.com',
   address: 'Lomé, Tokoin Doumasséssé, Togo',
   linkedin: 'https://www.linkedin.com/in/yao-dominique-koto-449b3b296',
   github: 'https://github.com/Dominique12345678',
-  cvUrl: '#', // Handled via visual browser preview or download
+  cvUrl: '/cv/cv.pdf',
 };
 
 export const experiences: Experience[] = [
@@ -75,7 +75,7 @@ export const certifications: Certification[] = [
     title: 'IBM Data Science Professional Certificate',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/IBM Data Science Professional Certificate.png',
+    image: '/images/IBM Data Science Professional Certificate.webp',
     credentialUrl: '#'
   },
   {
@@ -83,7 +83,7 @@ export const certifications: Certification[] = [
     title: 'Applied Data Science Capstone',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Applied Data Science Capstone.png',
+    image: '/images/Applied Data Science Capstone.webp',
     credentialUrl: '#'
   },
   {
@@ -91,7 +91,7 @@ export const certifications: Certification[] = [
     title: 'Machine Learning with Python',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Machine Learning with Python.png',
+    image: '/images/Machine Learning with Python.webp',
     credentialUrl: '#'
   },
   {
@@ -99,7 +99,7 @@ export const certifications: Certification[] = [
     title: 'Data Visualization with Python',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Data Visualization with Python.png',
+    image: '/images/Data Visualization with Python.webp',
     credentialUrl: '#'
   },
   {
@@ -107,7 +107,7 @@ export const certifications: Certification[] = [
     title: 'Data Analysis with Python',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Data Analysis with Python.png',
+    image: '/images/Data Analysis with Python.webp',
     credentialUrl: '#'
   },
   {
@@ -115,7 +115,7 @@ export const certifications: Certification[] = [
     title: 'Databases and SQL for Data Science with Python',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Databases and SQL for Data Science with Python.png',
+    image: '/images/Databases and SQL for Data Science with Python.webp',
     credentialUrl: '#'
   },
   {
@@ -123,7 +123,7 @@ export const certifications: Certification[] = [
     title: 'Python Project for Data Science',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Python Project for Data Science.png',
+    image: '/images/Python Project for Data Science.webp',
     credentialUrl: '#'
   },
   {
@@ -131,7 +131,7 @@ export const certifications: Certification[] = [
     title: 'Python for Data Science, AI & Development',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Python for Data Science, AI & Development.png',
+    image: '/images/Python for Data Science, AI & Development.webp',
     credentialUrl: '#'
   },
   {
@@ -139,7 +139,7 @@ export const certifications: Certification[] = [
     title: 'Data Science Methodology',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Data Science Methodology.png',
+    image: '/images/Data Science Methodology.webp',
     credentialUrl: '#'
   },
   {
@@ -147,7 +147,7 @@ export const certifications: Certification[] = [
     title: 'Tools for Data Science',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Tools for Data Science.jpg',
+    image: '/images/Tools for Data Science.webp',
     credentialUrl: '#'
   },
   {
@@ -155,7 +155,7 @@ export const certifications: Certification[] = [
     title: 'What is Data Science?',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/What is Data Science.jpg',
+    image: '/images/What is Data Science.webp',
     credentialUrl: '#'
   },
   {
@@ -163,7 +163,7 @@ export const certifications: Certification[] = [
     title: 'Generative AI: Elevate Your Data Science Career',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/GenerativeAIElevateYourDataScienceCareer.jpg',
+    image: '/images/GenerativeAIElevateYourDataScienceCareer.webp',
     credentialUrl: '#'
   },
   {
@@ -171,7 +171,7 @@ export const certifications: Certification[] = [
     title: 'Data Scientist Career Guide and Interview Preparation',
     issuer: 'IBM',
     date: '2024',
-    image: '/images/Data Scientist Career Guide and Interview Preparation.png',
+    image: '/images/Data Scientist Career Guide and Interview Preparation.webp',
     credentialUrl: '#'
   },
   {
@@ -179,7 +179,7 @@ export const certifications: Certification[] = [
     title: 'Start Writing Prompts like a Pro',
     issuer: 'Vanderbilt University',
     date: '2024',
-    image: '/images/Start Writing Prompts like a Pro.png',
+    image: '/images/Start Writing Prompts like a Pro.webp',
     credentialUrl: '#'
   }
 ];
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     category: 'web',
     description: "Initiative d'économie circulaire et plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé, au Togo (prototype frontend).",
     longDescription: "Coco-Rafia is une initiative d'économie circulaire et une plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé, au Togo. À Lomé, des milliers de noix de coco sont consommées quotidiennement pour leur eau fraîche, laissant derrière elles des montagnes de coques fibreuses encombrant les rues et bouchant les réseaux d'assainissement urbains. Coco-Rafia résout ce défi environnemental en transformant ces résidus en ressources durables d'exception.",
-    image: '/images/coco-rafia.jpg',
+    image: '/images/coco-rafia.webp',
     technologies: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Lucide-React', 'jsPDF'],
     difficulty: "Création d'un design écologique et immersif inspiré de la nature (couleurs coco sable, coco écorce, tons verts de palme), de micro-interactions élégantes et d'une facture locale dynamique au format PDF.",
     solution: "Utilisation de React 18 avec TypeScript et Vite pour une robustesse applicative, intégration de Framer Motion pour des animations naturelles et fluides, et intégration de jsPDF pour l'impression locale de reçus de commande.",
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     category: 'web',
     description: "Application web robuste et intuitive conçue pour la gestion complète du matériel informatique au sein d'une organisation, avec rôles utilisateurs et QR codes.",
     longDescription: "G-Parc est une application web robuste et intuitive conçue pour la gestion complète du matériel informatique au sein d'une organisation. Développée avec Django, elle offre une interface moderne, sécurisée et adaptée à différents rôles utilisateurs (Administrateur, Technicien IT, Utilisateur Standard).",
-    image: '/images/g-parc.jpg',
+    image: '/images/g-parc.webp',
     technologies: ['Django', 'Python', 'Bootstrap 5', 'PostgreSQL', 'QR Code', 'Google OAuth 2.0'],
     difficulty: "Mise en place d'une gestion de permissions avancée par rôles, génération de QR Codes uniques à la volée pour l'inventaire physique et historisation fine du cycle de vie de chaque équipement.",
     solution: "Utilisation du framework Django couplé à une base PostgreSQL, intégration d'un générateur de QR Codes côté serveur pour identifier chaque appareil de manière unique, et modélisation d'un système d'historique et de ticketing de maintenance performant.",
@@ -243,7 +243,7 @@ export const projects: Project[] = [
     category: 'web',
     description: "Application web e-commerce complète, développée avec Django, offrant une expérience utilisateur fluide et une interface d'administration puissante de type SaaS.",
     longDescription: "DomShop est une application web e-commerce complète, développée avec Django, offrant une expérience utilisateur fluide et une interface d'administration puissante de type SaaS.",
-    image: '/images/domshop.jpg',
+    image: '/images/domshop.webp',
     technologies: ['Django', 'Python', 'Bootstrap 5', 'JavaScript', 'Chart.js', 'xhtml2pdf', 'django-allauth', 'SweetAlert2'],
     difficulty: "Gestion fluide d'un panier asynchrone sans rechargement de page via AJAX, sécurisation d'un système d'authentification hybride et génération dynamique de factures au format PDF.",
     solution: "Mise en œuvre du framework Django couplé à des requêtes asynchrones Fetch API côté frontend, de la bibliothèque xhtml2pdf pour la conversion de templates HTML en documents PDF, et d'intégrations graphiques dynamiques avec Chart.js.",
@@ -269,7 +269,7 @@ export const projects: Project[] = [
     category: 'web',
     description: "Plateforme d'e-commerce moderne conçue avec une architecture robuste, une interface futuriste Deep Tech (Deep Tech / Glassmorphism) et des pratiques DevOps de pointe.",
     longDescription: "Bienvenue dans TechShop Premium, une plateforme d'e-commerce moderne conçue avec une architecture robuste et des pratiques DevOps de pointe. Ce projet propose un catalogue d'achat complet couplé à un back-office d'administration puissant, le tout reposant sur une stack Full-Stack conteneurisée sous Docker.",
-    image: '/images/techshop.jpg',
+    image: '/images/techshop.webp',
     technologies: ['React', 'TypeScript', 'TailwindCSS', 'FastAPI', 'PostgreSQL', 'Docker', 'Nginx'],
     difficulty: "Mise en place d'une architecture multi-conteneurs Dockerisée sécurisée et synchronisation en temps réel des données du catalogue et du tableau de bord administratif.",
     solution: "Développement d'un frontend réactif servi par Nginx, connecté à une API REST ultra-rapide développée sous FastAPI avec une base de données PostgreSQL, le tout orchestré par Docker Compose.",
@@ -295,7 +295,6 @@ export const projects: Project[] = [
     title: "Power BI Dashboard - Challenge Novembre",
     category: 'powerbi',
     description: "Tableau de bord décisionnel interactif développé dans le cadre du Challenge de Novembre, offrant une analyse holistique d'indicateurs de performance.",
-    image: 'https://images.unsplash.com/photo-1543286386-7a39e2d97dbc?fit=crop&w=600&h=400&q=80',
     technologies: ['Power BI', 'DAX', 'Power Query', 'Modélisation en Étoile'],
     difficulty: "Structuration de tables de données brutes complexes et création de mesures DAX de Time Intelligence.",
     solution: "Mise au point d'un modèle de données optimisé et de visualisations interactives facilitant l'aide à la décision stratégique.",
@@ -308,7 +307,6 @@ export const projects: Project[] = [
     title: "Power BI Dashboard - Challenge Septembre",
     category: 'powerbi',
     description: "Visualisation avancée de données pour le Challenge de Septembre, axée sur l'analyse comparative et l'exploration interactive.",
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?fit=crop&w=600&h=400&q=80',
     technologies: ['Power BI', 'DAX', 'Modélisation ETL', 'Data Viz'],
     difficulty: "Croisement de plusieurs fichiers plats et gestion d'une granularité temporelle variable.",
     solution: "Normalisation via Power Query et conception de graphiques épurés facilitant la détection instantanée de tendances.",
@@ -321,7 +319,6 @@ export const projects: Project[] = [
     title: "Power BI Dashboard - Devoir Académique",
     category: 'powerbi',
     description: "Rapport d'analyse de performance décisionnelle élaboré dans un cadre académique structuré avec analyses sectorielles.",
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?fit=crop&w=600&h=400&q=80',
     technologies: ['Power BI', 'ETL', 'DAX Avancé', 'Analyse Statistique'],
     difficulty: "Intégration de critères métiers spécifiques et contraintes de rigueur analytique.",
     solution: "Élaboration de calculs DAX imbriqués pour simuler différents scénarios de croissance et présenter des conclusions claires.",
@@ -334,7 +331,6 @@ export const projects: Project[] = [
     title: "Power BI Dashboard - Dominique Portfolio",
     category: 'powerbi',
     description: "Tableau de bord analytique personnel synthétisant des indicateurs de gestion globale et d'évaluation opérationnelle.",
-    image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?fit=crop&w=600&h=400&q=80',
     technologies: ['Power BI', 'Dax Studio', 'Power Query Online'],
     difficulty: "Présenter de manière lisible des jeux de données denses et multidimensionnels.",
     solution: "Utilisation de filtres dynamiques synchronisés et d'une palette de couleurs professionnelle respectant les standards UX/UI.",
@@ -347,7 +343,6 @@ export const projects: Project[] = [
     title: "Power BI Dashboard - Finance & KPIs",
     category: 'powerbi',
     description: "Analyse financière rigoureuse des revenus, coûts, marges et flux de trésorerie avec des indicateurs visuels d'alerte.",
-    image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?fit=crop&w=600&h=400&q=80',
     technologies: ['Power BI', 'DAX Financier', 'Modèle de données en Flocon'],
     difficulty: "Modélisation de structures financières complexes et de bilans comptables.",
     solution: "Création d'indicateurs de performance clés (KPIs) avec alertes de couleur dynamiques basées sur l'atteinte d'objectifs mensuels.",
@@ -363,7 +358,7 @@ export const projects: Project[] = [
     category: 'automation',
     description: "Envoi d'emails automatisé piloté par commande vocale ou textuelle. Dites à votre assistant qui contacter — il trouve, rédige et envoie.",
     longDescription: "Ce workflow déploie un agent IA intelligent capable de recevoir une instruction en language naturel, de rechercher automatiquement les coordonnées du destinataire et d'envoyer un email personnalisé, sans aucune intervention manuelle.",
-    image: '/images/projet1.png',
+    image: '/images/projet1.webp',
     technologies: ['n8n', 'Google Gemini', 'Google Sheets', 'Gmail', 'Webhook'],
     difficulty: "Identification précise des destinataires cibles et transcription robuste de commandes vocales floues.",
     solution: "Mise en œuvre d'un Webhook connecté à un LLM Gemini pour analyser la commande, requêter un Google Sheets de contacts, puis formater et envoyer l'e-mail avec un accusé de réception instantané.",
@@ -389,7 +384,7 @@ export const projects: Project[] = [
     category: 'automation',
     description: "Centre de gestion autonome pour boîte de réception Gmail. Chaque email reçu est analysé, classifié et traité par le bon agent IA.",
     longDescription: "Ce workflow transforme une boîte Gmail en un centre de traitement intelligent. Il ne se contente pas de répondre — il catégorise chaque email entrant et le route vers un agent spécialisé, qui agit en conséquence sur plusieurs canaux.",
-    image: '/images/projet2.png',
+    image: '/images/projet2.webp',
     technologies: ['n8n', 'Google Gemini', 'Gmail', 'Telegram', 'Auto-fixing Output Parser'],
     difficulty: "Classification fiable des messages et extraction structurée sans hallucinations.",
     solution: "Déploiement d'un Gmail Trigger couplé à un parseur de sortie auto-correcteur pour router les messages vers 4 branches spécialisées d'agents IA (Support, Ventes, Admin, Technique), avec envoi d'alertes Telegram instantanées.",
@@ -416,7 +411,7 @@ export const projects: Project[] = [
     category: 'automation',
     description: "Pilotez votre boîte Outlook depuis Telegram, en texte ou en audio. Un véritable assistant mail dans votre poche — vocal, rapide, intelligent.",
     longDescription: "Ce workflow connecte une boîte Microsoft Outlook à un bot Telegram intelligent. L'utilisateur reçoit des résumés automatiques de ses emails, peut répondre en texte ou en message vocal, et délègue toute l'exécution à l'IA — comme avoir un assistant personnel disponible en permanence.",
-    image: '/images/projet3.jfif',
+    image: '/images/projet3.webp',
     technologies: ['n8n', 'Microsoft Outlook', 'Telegram Bot API', 'OpenAI (GPT + Whisper)'],
     difficulty: "Transcription précise des messages vocaux mobiles et intégration sécurisée avec Outlook.",
     solution: "Utilisation d'OpenAI Whisper pour décoder les messages vocaux Telegram et de modèles GPT pour résumer et rédiger des e-mails Outlook professionnels directement en arrière-plan.",
@@ -443,7 +438,7 @@ export const projects: Project[] = [
     category: 'automation',
     description: "Système de veille IA avec remontée d'informations multi-sources. Soyez informé en temps réel des signaux commerciaux qui comptent.",
     longDescription: "Ce workflow automatise la surveillance continue de sources d'informations stratégiques (emails, actualités, signaux marché) et centralise les insights pertinents via un agent IA. Les données sont collectées, analysées et diffusées sur Telegram selon un déclencheur planifié, sans intervention humaine.",
-    image: '/images/projet4.png',
+    image: '/images/projet4.webp',
     technologies: ['n8n', 'Telegram', 'OpenAI (GPT + Whisper)', 'Mémoire Simple', 'Scheduler'],
     difficulty: "Tri et mémorisation du contexte d'affaires parmi un flux de données brutes et hétérogènes.",
     solution: "Mise en œuvre d'un ordonnanceur planifié extrayant et synthétisant des conversations audio ou textuelles, stockées dans une mémoire permanente pour un envoi de rapport structuré via Telegram.",

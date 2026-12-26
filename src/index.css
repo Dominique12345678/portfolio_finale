@@ -1,11 +1,119 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
-
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Palette : vert pétrole + mangue. Les composants n'utilisent que ces noms. */
+:root {
+  --canvas: #f1f6f4;
+  --surface: #ffffff;
+  --sunken: #e6eeeb;
+  --ink: #10211f;
+  --muted: #48605b;
+  --line: #cfdcd8;
+  --link: #0b5a50;
+  --series-1: #008571;
+  --series-2: #c46a00;
+  --ok: #17734c;
+  --warn: #8f5600;
+  --bad: #b3322a;
+  color-scheme: light;
+}
+.dark {
+  --canvas: #0a1715;
+  --surface: #11221f;
+  --sunken: #0d1c1a;
+  --ink: #e6f1ee;
+  --muted: #a3bab4;
+  --line: #274540;
+  --link: #86dbc8;
+  --series-1: #22a18c;
+  --series-2: #d98324;
+  --ok: #6fd3a2;
+  --warn: #f2b45c;
+  --bad: #ff9a90;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-petrol: #0b4a42;
+  --color-petrol-deep: #073630;
+  --color-mist: #cfe6df;
+  --color-mango: #ffb627;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { background: var(--canvas); color: var(--ink); }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, summary, input[type="checkbox"], input[type="range"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-mango); outline-offset: 2px; }
+  ::selection { background: var(--color-mango); color: #10211f; }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--series-1); }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: .5rem;
+    font-weight: 600; font-size: .9375rem; line-height: 1.2; white-space: nowrap;
+    transition: background-color .15s, border-color .15s, transform .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; }
+  .btn-sm { padding-inline: .9rem; }
+  .btn-primary { background: var(--color-mango); color: #10211f; }
+  .btn-primary:hover:not(:disabled) { background: #ffc956; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--link); }
+  .btn-ghost[aria-pressed="true"], .btn-ghost[aria-selected="true"] {
+    background: var(--color-petrol); border-color: var(--color-petrol); color: #fff;
+  }
+  .field {
+    display: block;
+    width: 100%; min-height: 2.75rem; padding: .5rem .8rem; border-radius: .5rem;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1rem;
+  }
+  .field::placeholder { color: var(--muted); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
+  .link { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+}
+
+/* Au chargement, le hero s'exécute une fois comme un workflow : le fil avance, puis le nœud se valide. */
+.wire { stroke-dasharray: 1; animation: wire .7s cubic-bezier(.3, 0, .2, 1) calc(.35s + var(--i) * .3s) both; }
+.node { animation: node .35s ease-out calc(.95s + var(--i) * .3s) both; }
+.node-check { animation: check .35s cubic-bezier(.2, 1.4, .4, 1) calc(1s + var(--i) * .3s) both; }
+@keyframes wire { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes node { from { border-color: rgb(255 255 255 / .2); } }
+@keyframes check { from { opacity: 0; transform: scale(.4); } }
+
+/* Les aperçus se posent à l'arrivée ; sans prise en charge, ils sont simplement visibles. */
+@supports (animation-timeline: view()) {
+  .cover { animation: cover linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes cover { from { transform: translateY(16px); opacity: .35; } }
+
+dialog.project { animation: rise .25s ease-out; }
+dialog.project::backdrop { background: rgb(4 20 18 / .7); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.pop { animation: rise .3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
