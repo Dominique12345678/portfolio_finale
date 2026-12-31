@@ -2,6 +2,18 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
 import { ChatMessage } from '../types';
+import { certifications, otherCertifications, personalInfo, projects } from '../data';
+
+/** Affiche le gras, les puces et les liens des réponses. */
+function rich(text: string) {
+  const clean = text.replace(/^#{1,6}\s+/gm, '').replace(/^(\s*)[*-]\s+/gm, '$1• ');
+  return clean.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:[^)\s]+\)|https?:\/\/[^\s)*]+[^\s)*.,;:!?])/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\((.+)\)$/);
+    const url = link?.[2] ?? (/^https?:/.test(part) ? part : null);
+    if (url) return <a key={i} href={url} target="_blank" rel="noreferrer" className="link break-words">{link?.[1] ?? part}</a>;
+    return part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part;
+  });
+}
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,7 +21,7 @@ export default function ChatBot() {
     {
       id: 'welcome',
       role: 'model',
-      text: "Bonjour ! Je suis l'assistant IA de Yao Dominique. Je connais tout de ses compétences, de ses projets et de son parcours. Posez-moi vos questions !",
+      text: `Bonjour ! Je suis l'assistant IA de Yao Dominique. Je peux vous parler de ses ${projects.length} projets, de ses ${certifications.length + otherCertifications.length} certifications et de son parcours. Que voulez-vous savoir ?`,
       timestamp: new Date()
     }
   ]);
@@ -19,7 +31,8 @@ export default function ChatBot() {
 
   const suggestedQuestions = [
     "Quels agents IA a-t-il créés ?",
-    "Quels certificats n8n a-t-il ?",
+    "Combien de certifications a-t-il ?",
+    "Où télécharger son CV ?",
     "Comment le contacter directement ?"
   ];
 
@@ -72,7 +85,7 @@ export default function ChatBot() {
         {
           id: `error-${Date.now()}`,
           role: 'model',
-          text: "Je n'arrive pas à joindre le serveur. Réessayez dans un instant, ou écrivez à kotoyaodominique@gmail.com.",
+          text: `Je n'arrive pas à joindre le serveur. Réessayez dans un instant, ou écrivez à ${personalInfo.email}.`,
           timestamp: new Date()
         }
       ]);
@@ -115,7 +128,7 @@ export default function ChatBot() {
           >
             {/* Panel Header */}
             <div className="px-5 py-3 bg-royal text-white flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Assistant de Dominique</h2>
+              <h2 className="flex items-center gap-3 text-lg font-semibold"><img src="/images/logo.webp" alt="" width={36} height={36} className="size-9 rounded-full" />Assistant de Dominique</h2>
               <button
                 id="close-chat-btn"
                 onClick={() => setIsOpen(false)}
@@ -145,7 +158,7 @@ export default function ChatBot() {
                         : 'bg-surface border border-line'
                     }`}
                   >
-                    {msg.text}
+                    {msg.role === 'model' ? rich(msg.text) : msg.text}
                   </div>
                 </div>
               ))}

@@ -2,10 +2,12 @@ import { useRef, type CSSProperties } from 'react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { useRange } from '../useRange';
 import { Download } from 'lucide-react';
-import { certifications, personalInfo, projects } from '../data';
+import { certifications, otherCertifications, personalInfo, projects } from '../data';
+import CountUp from './CountUp';
 
 const word = [...'AUTOMATISE'];
-const count = projects.filter((p) => p.category === 'automation').length;
+const autos = projects.filter((p) => p.category === 'automation').length;
+const certTotal = certifications.length + otherCertifications.length;
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -57,14 +59,18 @@ export default function Hero() {
             <p id="hero-description" className="mt-3 text-lg leading-snug text-ice wide:mt-5 wide:text-xl">
               Je crée des agents IA et des automatisations n8n qui prennent en charge vos tâches répétitives.
             </p>
+            <ul className="mt-4 flex gap-6 leading-tight text-ice wide:hidden">
+              <li className="flex items-center gap-2.5"><CountUp to={projects.length} className="font-display text-4xl leading-none text-white" /> <span>projets<br />à découvrir</span></li>
+              <li className="flex items-center gap-2.5"><CountUp to={certTotal} className="font-display text-4xl leading-none text-white" /> <span>certifications<br />vérifiables</span></li>
+            </ul>
             <div className="mt-5 flex flex-wrap gap-2 wide:mt-6 wide:gap-3">
-              <a id="hero-cta-projects" href="#projects" className="btn btn-primary max-sm:px-3.5">Voir mes agents</a>
-              <a href="#contact" className="btn btn-ghost bg-black/50 max-sm:px-3.5">Me contacter</a>
+              <a id="hero-cta-projects" href="#projects" className="btn btn-primary max-sm:px-3.5 max-[380px]:px-2.5 max-[380px]:text-sm">Voir mes agents</a>
+              <a href="#contact" className="btn btn-ghost bg-black/50 max-sm:px-3.5 max-[380px]:px-2.5 max-[380px]:text-sm">Me contacter</a>
             </div>
           </div>
           <ul className="mb-16 hidden w-52 text-lg leading-tight text-ice wide:block lg:w-60">
-            <li><strong className="block mb-1 font-display text-6xl leading-none text-white">{count}</strong>automatisations et agents à essayer ici</li>
-            <li className="mt-6"><strong className="block mb-1 font-display text-6xl leading-none text-white">{certifications.length}</strong>certificats n8n, vérifiables en ligne</li>
+            <li className="[@media(max-height:760px)]:flex [@media(max-height:760px)]:items-center [@media(max-height:760px)]:gap-4 [@media(max-height:760px)]:text-base [@media(max-height:760px)]:leading-tight"><CountUp to={projects.length} className="mb-1 block font-display text-7xl leading-none text-white [@media(max-height:760px)]:mb-0 [@media(max-height:760px)]:text-5xl" /><span>projets, dont {autos} automatisations et agents IA</span></li>
+            <li className="mt-6 [@media(max-height:760px)]:flex [@media(max-height:760px)]:items-center [@media(max-height:760px)]:gap-4 [@media(max-height:760px)]:text-base [@media(max-height:760px)]:leading-tight [@media(max-height:760px)]:mt-4"><CountUp to={certTotal} className="mb-1 block font-display text-7xl leading-none text-white [@media(max-height:760px)]:mb-0 [@media(max-height:760px)]:text-5xl" /><span>certifications, dont {certifications.length} de n8n Academy</span></li>
             <li className="mt-5"><a id="hero-cta-cv" href={personalInfo.cvUrl} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-2"><Download size={18} /> Télécharger mon CV</a></li>
           </ul>
         </motion.div>

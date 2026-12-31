@@ -17,7 +17,7 @@ export default function Navbar() {
   return (
     <header id="main-nav" className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? 'bg-black/90 backdrop-blur' : ''}`}>
       <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between px-5 sm:px-8">
-        <a id="nav-logo" href="#home" className="flex min-h-11 items-center font-display text-xl uppercase">Dominique Koto</a>
+        <a id="nav-logo" href="#home" className="flex min-h-11 items-center gap-3 font-display text-xl uppercase"><img src="/images/logo.webp" alt="" width={44} height={44} className="size-11 rounded-full" />Dominique Koto</a>
         <nav aria-label="Navigation principale" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {sections.map((l, i) => (
