@@ -1,5 +1,5 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { CV_PROMPT_CONTEXT, getFallbackReply } from '../src/assistant.js';
+import { CV_PROMPT_CONTEXT, getFallbackReply, getQuickReply } from '../src/assistant.js';
 
 // Lazy initialization of Gemini
 let ai: GoogleGenAI | null = null;
@@ -39,6 +39,9 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Message vide.' });
     }
 
+    const quick = getQuickReply(userMessage);
+    if (quick) return res.status(200).json({ text: quick });
+
     const client = getGeminiClient();
     if (!client) {
       // Use fallback engine if API Key is not set yet
@@ -58,9 +61,9 @@ export default async function handler(req: any, res: any) {
       config: {
         systemInstruction: CV_PROMPT_CONTEXT,
         temperature: 0.7,
-        // Réflexion courte, et réponse de secours si Gemini dépasse 15 secondes.
+        // Réflexion courte, et réponse de secours si Gemini dépasse 10 secondes.
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        abortSignal: AbortSignal.timeout(15000),
+        abortSignal: AbortSignal.timeout(10000),
       }
     });
 
