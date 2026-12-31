@@ -434,27 +434,158 @@ export const projects: Project[] = [
   },
   {
     id: 'auto4',
-    title: "Veille Commerciale Automatisée",
+    title: "Veille des Offres IA & Automatisation",
     category: 'automation',
-    description: "Système de veille IA avec remontée d'informations multi-sources. Soyez informé en temps réel des signaux commerciaux qui comptent.",
-    longDescription: "Ce workflow automatise la surveillance continue de sources d'informations stratégiques (emails, actualités, signaux marché) et centralise les insights pertinents via un agent IA. Les données sont collectées, analysées et diffusées sur Telegram selon un déclencheur planifié, sans intervention humaine.",
-    image: '/images/projet4.webp',
-    technologies: ['n8n', 'Telegram', 'OpenAI (GPT + Whisper)', 'Mémoire Simple', 'Scheduler'],
-    difficulty: "Tri et mémorisation du contexte d'affaires parmi un flux de données brutes et hétérogènes.",
-    solution: "Mise en œuvre d'un ordonnanceur planifié extrayant et synthétisant des conversations audio ou textuelles, stockées dans une mémoire permanente pour un envoi de rapport structuré via Telegram.",
+    description: "Chaque matin à 7 h, ce workflow lit huit sites d'offres, fait noter chaque annonce par Gemini et envoie un seul e-mail avec les meilleures.",
+    longDescription: "Ce workflow n8n cherche à ma place les missions freelance, les emplois à distance, les stages et les appels d'offres en IA et automatisation. Il écarte ce qui est ancien, hors sujet ou déjà vu, fait noter le reste sur 20 selon mon profil, puis envoie un seul e-mail par jour. Je l'utilise pour ma propre recherche de missions.",
+    image: '/images/veille-offres.webp',
+    technologies: ['n8n', 'Google Gemini', 'API REST et flux RSS', 'Gmail', 'JavaScript', 'n8n Data Tables'],
+    difficulty: "Chaque site renvoie ses annonces dans un format différent, et certains ne répondent pas tous les jours. Il fallait aussi éviter de recevoir deux fois la même offre, et garder un coût d'IA faible.",
+    solution: "Un nœud de code ramène toutes les sources au même format, puis filtre par date, par mots-clés entiers et par liens déjà vus. Seules les offres restantes partent vers Gemini, par lots de 10, avec une réponse au format imposé. Elles sont mémorisées après l'envoi de l'e-mail : si un envoi échoue, rien n'est perdu.",
     steps: [
-      "Déclenchement planifié : Un scheduler automatique (Déclencheur de planification) active le workflow à intervalles définis.",
-      "Collecte & Traitement : L'agent récupère les données depuis Telegram et d'autres sources, transcrit les messages audio via OpenAI, et mémorise le contexte avec une mémoire simple.",
-      "Analyse & Diffusion : L'agent IA synthétise les informations et envoie un rapport structuré via Telegram pour une prise de décision rapide."
+      "Collecte : À 7 h, le workflow interroge les API et les flux RSS de Freelancer, Codeur, Jobicy, Remote OK, We Work Remotely, Himalayas, Emploi Togo et de la Banque mondiale.",
+      "Tri : Les annonces trop anciennes, hors sujet ou déjà envoyées sont écartées avant tout appel à l'IA.",
+      "Analyse : Gemini donne à chaque offre une note sur 20, un résumé et une raison, selon un profil modifiable.",
+      "Envoi : Un seul e-mail regroupe les offres notées 12 ou plus, par type. Un site en panne n'arrête pas les autres, il est signalé dans l'e-mail."
     ],
     impacts: [
-      "✓ Veille continue sans effort : les signaux stratégiques arrivent directement, sans recherche manuelle.",
-      "✓ Réactivité commerciale : identifier et saisir les opportunités avant les concurrents.",
-      "✓ Synthèse IA : l'information brute est transformée en insights actionnables.",
-      "✓ Mémoire contextuelle : l'agent apprend et améliore la pertinence des informations remontées.",
-      "✓ Idéal pour : équipes commerciales, directeurs marketing, entrepreneurs, investisseurs."
+      "✓ Un seul e-mail à lire, au lieu de dix sites à ouvrir chaque matin.",
+      "✓ Chaque offre arrive avec sa note et la raison de cette note.",
+      "✓ Aucune offre n'est envoyée deux fois.",
+      "✓ Sources, profil et note minimale se changent en quelques minutes.",
+      "✓ Adaptable : appels d'offres d'un secteur, offres d'emploi, annonces de concurrents."
     ],
     featured: true,
+    github: 'https://github.com/Dominique12345678',
+    demo: '#'
+  },
+  {
+    id: 'auto5',
+    title: "Rivet, Agent Commercial IA",
+    category: 'automation',
+    description: "Un agent IA qui répond aux commerciaux sur le stock, les commandes et les tickets, et demande un accord avant toute action sensible. Projet guidé, n8n Academy.",
+    longDescription: "Projet guidé réalisé pendant ma formation n8n Academy, avec des données fictives. Rivet est l'assistant de Buchholz Industrial, une entreprise inventée pour le cours. Il cherche dans le catalogue et le support, prépare un appel client et calcule un délai de livraison. Il ne devine ni prix ni stock : s'il ne trouve pas, il le dit.",
+    image: '/images/rivet.webp',
+    technologies: ['n8n Agents', 'Google Gemini', 'Serveurs MCP', 'Skills', 'n8n Data Tables'],
+    difficulty: "L'agent pouvait répondre de mémoire au lieu de chercher, ou lancer une action qui engage l'entreprise.",
+    solution: "Des consignes courtes l'obligent à consulter ses outils. Les actions qui modifient des données passent par une approbation humaine, réglée dans l'outil et non dans une simple consigne.",
+    steps: [
+      "Consignes : Quelques lignes fixent le rôle, le ton et l'interdiction de deviner.",
+      "Outils : Deux serveurs MCP donnent accès au catalogue et au support. Un workflow calcule le délai de livraison.",
+      "Skills : Une méthode écrite lui apprend à préparer un appel client, étape par étape.",
+      "Contrôle : Chaque demande est notée dans une table, et les actions sensibles attendent un accord."
+    ],
+    impacts: [
+      "Une seule question au lieu de plusieurs outils à ouvrir.",
+      "Des réponses tirées des données, pas inventées.",
+      "Aucune action sensible sans accord humain.",
+      "Adaptable : service client, support interne, suivi de commandes."
+    ],
+    featured: false,
+    github: 'https://github.com/Dominique12345678',
+    demo: '#'
+  },
+  {
+    id: 'auto6',
+    title: "Pipeline de Commandes par API",
+    category: 'automation',
+    description: "Il lit toutes les pages d'une API, relie chaque commande à son client, puis envoie les prioritaires par lots. Projet guidé, n8n Academy.",
+    longDescription: "Projet guidé réalisé pendant ma formation n8n Academy, avec des données fictives. Le workflow récupère 75 commandes réparties sur trois pages, ajoute les informations du client et sépare les comptes Enterprise des comptes standard. Les commandes Enterprise à livrer partent par lots de 5, celles des clients standard sont réparties par région.",
+    image: '/images/pipeline-commandes.webp',
+    technologies: ['n8n', 'API REST', 'Pagination', 'Traitement par lots', 'Authentification par clé'],
+    difficulty: "Une API renvoie rarement tout en une fois. Si une page manque, les totaux sont faux sans que rien ne le signale.",
+    solution: "La lecture continue page après page jusqu'à la fin. Les envois sont groupés par lots, et les appels de lecture sont relancés en cas d'échec.",
+    steps: [
+      "Lecture : Les commandes et les clients sont récupérés par API, toutes pages comprises.",
+      "Fusion : Chaque commande reçoit la fiche de son client.",
+      "Tri : Les comptes Enterprise et standard suivent deux chemins différents.",
+      "Envoi : Les commandes Enterprise pas encore livrées partent par lots de 5, les commandes standard sont réparties par région."
+    ],
+    impacts: [
+      "75 commandes lues sur 75 lors du test.",
+      "Un envoi progressif, qui ménage l'API de destination.",
+      "Les clients prioritaires sont traités à part.",
+      "Adaptable : factures, stocks, contacts, inscriptions."
+    ],
+    featured: false,
+    github: 'https://github.com/Dominique12345678',
+    demo: '#'
+  },
+  {
+    id: 'auto7',
+    title: "Réception de Commandes par Webhook",
+    category: 'automation',
+    description: "Il reçoit une commande, refuse celle qui est incomplète et ignore celle qui arrive deux fois. Projet guidé, n8n Academy.",
+    longDescription: "Projet guidé réalisé pendant ma formation n8n Academy, avec des données fictives. Un site envoie sa commande au workflow, qui vérifie les champs obligatoires puis confie le traitement à un second workflow. Celui-ci cherche un doublon, enregistre la commande, la traite et renvoie une réponse claire au site.",
+    image: '/images/webhook-commandes.webp',
+    technologies: ['n8n', 'Webhook sécurisé', 'Sous-workflow', 'n8n Data Tables', 'API REST'],
+    difficulty: "Un site peut envoyer deux fois la même commande, ou oublier un champ. Sans contrôle, le client est traité deux fois.",
+    solution: "Le numéro de commande est cherché dans une table avant tout traitement. Une demande incomplète reçoit un code 400 avec la liste des champs attendus.",
+    steps: [
+      "Réception : Un webhook protégé par une clé reçoit la commande.",
+      "Validation : Numéro, client et montant sont obligatoires.",
+      "Doublon : Un second workflow cherche la commande dans la table avant de la traiter.",
+      "Réponse : Le site reçoit le résultat, accepté ou refusé, avec un message clair."
+    ],
+    impacts: [
+      "Trois cas testés : commande valide, doublon et montant manquant.",
+      "Une commande répétée n'est jamais traitée deux fois.",
+      "Le second workflow peut servir à d'autres formulaires.",
+      "Adaptable : inscriptions, réservations, demandes de devis."
+    ],
+    featured: false,
+    github: 'https://github.com/Dominique12345678',
+    demo: '#'
+  },
+  {
+    id: 'auto8',
+    title: "Rapports de Ventes Automatiques",
+    category: 'automation',
+    description: "Chaque lundi à 8 h, il réunit ventes et clients, prépare un fichier CSV et envoie le résumé par région sur Discord. Projet guidé, n8n Academy.",
+    longDescription: "Projet guidé réalisé pendant ma formation n8n Academy, avec des données fictives. Le workflow rapproche les ventes et la table des clients, calcule le total de chaque commande et les classe. Il produit ensuite un fichier CSV pour l'Europe et un résumé par région, envoyé sur Discord.",
+    image: '/images/rapports-ventes.webp',
+    technologies: ['n8n', 'API REST', 'n8n Data Tables', 'CSV', 'Discord'],
+    difficulty: "Les ventes et les régions des clients se trouvent dans deux endroits différents, et le rapport doit être refait chaque semaine.",
+    solution: "Une fusion sur le numéro de client réunit les deux sources. Le reste découle de cette base unique : calculs, filtre, fichier et résumé.",
+    steps: [
+      "Départ : Le workflow se lance seul chaque lundi à 8 h.",
+      "Fusion : 40 ventes sont reliées à 8 clients.",
+      "Calcul : Chaque total est calculé, puis les commandes sont classées.",
+      "Envoi : Un fichier CSV pour l'Europe, et un résumé des quatre régions sur Discord."
+    ],
+    impacts: [
+      "Un rapport prêt sans copier-coller.",
+      "Les mêmes calculs chaque semaine.",
+      "L'équipe reçoit le résumé là où elle discute déjà.",
+      "Adaptable : stocks, présences, dépenses, indicateurs."
+    ],
+    featured: false,
+    github: 'https://github.com/Dominique12345678',
+    demo: '#'
+  },
+  {
+    id: 'auto9',
+    title: "Traitement des Avis Clients par IA",
+    category: 'automation',
+    description: "Une première IA classe l'avis par ton, sujet et urgence, une seconde rédige la réponse. Projet guidé, n8n Academy.",
+    longDescription: "Projet guidé réalisé pendant ma formation n8n Academy, avec des données fictives. Le workflow récupère un avis client, le fait classer par un petit modèle rapide, puis demande à un modèle plus grand de rédiger une réponse adaptée au classement. La réponse est ensuite transmise par API.",
+    image: '/images/avis-clients.webp',
+    technologies: ['n8n', 'Groq', 'Modèles gpt-oss', 'Sortie structurée', 'API REST'],
+    difficulty: "Une IA répond en texte libre, alors que la suite du workflow a besoin de champs fixes.",
+    solution: "Un analyseur impose le format de la réponse : ton, sujet, urgence et problème principal. Le travail est partagé entre deux modèles, un petit pour classer et un grand pour rédiger.",
+    steps: [
+      "Collecte : L'avis est récupéré par API.",
+      "Classement : Un petit modèle indique le ton, le sujet, l'urgence et le problème principal.",
+      "Rédaction : Un modèle plus grand écrit la réponse à partir de ce classement.",
+      "Envoi : La réponse est transmise avec le classement."
+    ],
+    impacts: [
+      "Les avis urgents se repèrent tout de suite.",
+      "Une réponse prête, dans le bon ton.",
+      "Un modèle économique pour la tâche simple.",
+      "Adaptable : tickets de support, messages, réclamations."
+    ],
+    featured: false,
     github: 'https://github.com/Dominique12345678',
     demo: '#'
   }
