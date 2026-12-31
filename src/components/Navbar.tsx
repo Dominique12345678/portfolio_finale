@@ -1,88 +1,40 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { sections, useCurrentSection } from '../sections';
 
-interface NavbarProps {
-  darkMode: boolean;
-  setDarkMode: (dark: boolean) => void;
-}
-
-const links = [
-  { name: 'Projets', href: '#projects' },
-  { name: 'Certifications', href: '#certifications' },
-  { name: 'Parcours', href: '#experience' },
-  { name: 'Contact', href: '#contact' },
-];
-
-export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const current = useCurrentSection();
 
   useEffect(() => {
-    // La section qui croise le milieu de l'écran est la section courante.
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        const href = `#${e.target.id}`;
-        setCurrent((c) => (e.isIntersecting ? href : c === href ? '' : c));
-      }),
-      { rootMargin: '-45% 0px -54% 0px' },
-    );
-    links.forEach((l) => {
-      const section = document.querySelector(l.href);
-      if (section) io.observe(section);
-    });
-    return () => io.disconnect();
+    const update = () => setScrolled(scrollY > 40);
+    update();
+    addEventListener('scroll', update, { passive: true });
+    return () => removeEventListener('scroll', update);
   }, []);
 
   return (
-    <header id="main-nav" className="sticky top-0 z-40 bg-petrol text-white">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a id="nav-logo" href="#home" className="flex min-h-11 items-center font-display text-lg font-bold">
-          Dominique Koto
-        </a>
-        <div className="flex items-center gap-1">
-          <nav aria-label="Navigation principale" className="hidden md:block">
-            <ul className="flex gap-1">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    aria-current={current === l.href ? 'location' : undefined}
-                    className={`relative flex min-h-11 items-center rounded-md px-3.5 font-medium transition-colors after:absolute after:inset-x-3.5 after:bottom-1 after:h-[3px] after:rounded after:bg-mango after:transition-transform hover:bg-white/10 hover:text-white ${
-                      current === l.href ? 'text-white' : 'text-mist after:scale-x-0'
-                    }`}
-                  >
-                    {l.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <button
-            id="theme-toggle"
-            onClick={() => setDarkMode(!darkMode)}
-            className="grid size-11 place-items-center rounded-md text-mist hover:bg-white/10 hover:text-white"
-            aria-label={darkMode ? 'Passer au thème clair' : 'Passer au thème sombre'}
-          >
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button
-            id="menu-toggle-mobile"
-            onClick={() => setOpen(!open)}
-            className="grid size-11 place-items-center rounded-md hover:bg-white/10 md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+    <header id="main-nav" className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled || open ? 'bg-black/90 backdrop-blur' : ''}`}>
+      <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between px-5 sm:px-8">
+        <a id="nav-logo" href="#home" className="flex min-h-11 items-center font-display text-xl uppercase">Dominique Koto</a>
+        <nav aria-label="Navigation principale" className="hidden md:block">
+          <ul className="flex items-center gap-1">
+            {sections.map((l, i) => (
+              <li key={l.href}>
+                <a href={l.href} aria-current={current === i ? 'location' : undefined} className={`flex min-h-11 items-center rounded px-3.5 font-semibold transition-colors hover:text-white ${current === i ? 'text-spark' : 'text-ice'}`}>{l.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button id="menu-toggle-mobile" onClick={() => setOpen(!open)} className="grid size-11 place-items-center md:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}>
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Navigation mobile" className="border-t border-white/15 px-3 pb-4 pt-2 md:hidden">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={current === l.href ? 'location' : undefined} className={`block rounded-md px-3 py-3 text-lg font-medium hover:bg-white/10 ${current === l.href ? 'text-mango' : ''}`}>
-              {l.name}
-            </a>
+        <nav id="mobile-menu" aria-label="Navigation mobile" className="border-t border-line px-5 pb-6 pt-2 md:hidden">
+          {sections.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3 font-display text-2xl">{l.name}</a>
           ))}
         </nav>
       )}

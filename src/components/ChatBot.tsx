@@ -18,8 +18,8 @@ export default function ChatBot() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const suggestedQuestions = [
-    "Quelles sont ses compétences n8n / IA ?",
-    "Son expérience chez KYA-Energy-Group ?",
+    "Quels agents IA a-t-il créés ?",
+    "Quels certificats n8n a-t-il ?",
     "Comment le contacter directement ?"
   ];
 
@@ -114,13 +114,13 @@ export default function ChatBot() {
             className="w-[min(400px,calc(100vw-3rem))] h-[min(560px,calc(100dvh-7rem))] rounded-xl border border-line bg-surface shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Panel Header */}
-            <div className="px-5 py-3 bg-petrol text-white flex items-center justify-between">
+            <div className="px-5 py-3 bg-royal text-white flex items-center justify-between">
               <h2 className="text-lg font-semibold">Assistant de Dominique</h2>
               <button
                 id="close-chat-btn"
                 onClick={() => setIsOpen(false)}
                 aria-label="Fermer la discussion"
-                className="grid size-11 place-items-center rounded-md text-mist hover:bg-white/10 hover:text-white"
+                className="grid size-11 place-items-center rounded-md text-ice hover:bg-white/10 hover:text-white"
               >
                 <X size={20} />
               </button>
@@ -141,7 +141,7 @@ export default function ChatBot() {
                   <div
                     className={`px-3.5 py-2.5 rounded-xl max-w-[85%] text-[.9375rem] leading-relaxed whitespace-pre-line ${
                       msg.role === 'user'
-                        ? 'bg-petrol text-white'
+                        ? 'bg-royal text-white'
                         : 'bg-surface border border-line'
                     }`}
                   >

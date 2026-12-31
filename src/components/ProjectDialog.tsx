@@ -19,7 +19,7 @@ function Details({ project: p }: { project: Project }) {
         <p className="text-lg">{p.longDescription || p.description}</p>
         {p.steps && (
           <div>
-            <h3 className="text-xl font-semibold">Fonctionnement</h3>
+            <h3 className="text-xl">Fonctionnement</h3>
             <ul className="mt-3 space-y-3">
               {p.steps.map((s) => {
                 const [head, ...rest] = s.split(' : ');
@@ -29,22 +29,22 @@ function Details({ project: p }: { project: Project }) {
           </div>
         )}
         <div>
-          <h3 className="text-xl font-semibold">Difficulté rencontrée</h3>
+          <h3 className="text-xl">Difficulté rencontrée</h3>
           <p className="mt-2">{p.difficulty}</p>
         </div>
         <div>
-          <h3 className="text-xl font-semibold">Solution apportée</h3>
+          <h3 className="text-xl">Solution apportée</h3>
           <p className="mt-2">{p.solution}</p>
         </div>
       </div>
       <div className="space-y-8">
         <div>
-          <h3 className="text-xl font-semibold">Technologies</h3>
+          <h3 className="text-xl">Technologies</h3>
           <p className="mt-2 leading-relaxed">{p.technologies.join(', ')}</p>
         </div>
         {p.impacts && (
           <div>
-            <h3 className="text-xl font-semibold">Bénéfices</h3>
+            <h3 className="text-xl">Bénéfices</h3>
             <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed marker:text-muted">
               {p.impacts.map((i) => <li key={i}>{i.replace(/^[✓\-•\s]+/, '')}</li>)}
             </ul>
@@ -74,12 +74,12 @@ export default function ProjectDialog({ project, tab, onTab, onClose }: Props) {
       aria-labelledby="project-title"
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="project m-auto h-[100dvh] max-h-none w-full max-w-none bg-canvas text-ink sm:h-[92dvh] sm:w-[min(72rem,calc(100vw-2rem))] sm:rounded-xl"
+      className="project m-auto h-[100dvh] max-h-none w-full max-w-none bg-canvas text-ink sm:h-[92dvh] sm:w-[min(72rem,calc(100vw-2rem))] sm:rounded-md"
     >
       <div className="flex h-full flex-col">
         <div className="border-b border-line bg-surface px-4 pt-3 sm:px-6">
           <div className="flex items-start justify-between gap-4">
-            <h2 id="project-title" className="pt-1.5 text-xl font-semibold leading-tight sm:text-2xl">{project.title}</h2>
+            <h2 id="project-title" className="pt-1.5 text-2xl leading-tight sm:text-3xl">{project.title}</h2>
             <button id="close-modal-btn" onClick={onClose} aria-label="Fermer" className="btn btn-ghost w-11 shrink-0 px-0"><X size={20} /></button>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4">
@@ -92,7 +92,7 @@ export default function ProjectDialog({ project, tab, onTab, onClose }: Props) {
                   aria-selected={tab === id}
                   aria-controls="project-panel"
                   onClick={() => onTab(id)}
-                  className={`min-h-11 border-b-[3px] font-semibold ${tab === id ? 'border-mango text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+                  className={`min-h-11 border-b-[3px] font-semibold ${tab === id ? 'border-spark text-ink' : 'border-transparent text-muted hover:text-ink'}`}
                 >
                   {label}
                 </button>

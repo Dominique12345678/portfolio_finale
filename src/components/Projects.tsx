@@ -1,31 +1,19 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, type MotionValue } from 'motion/react';
+import { useRange } from '../useRange';
 import { Github, Play } from 'lucide-react';
 import { projects } from '../data';
 import type { Project } from '../types';
 import ProjectDialog, { type DialogTab } from './ProjectDialog';
-import PowerBiCover from './demos/PowerBiCover';
+import { demos } from './demos';
 
-export type ProjectFilter = 'all' | 'web' | 'powerbi' | 'automation';
+const LEAD = ['auto4', 'auto5', 'auto2', 'auto3'];
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+const lead = LEAD.map(byId);
+const rest = projects.filter((p) => p.category === 'automation' && !LEAD.includes(p.id) && p.id !== 'auto1');
+const web = projects.filter((p) => p.category === 'web');
 
-const groups = [
-  { id: 'web', label: 'Applications web', cols: 'md:grid-cols-2 lg:grid-cols-3' },
-  { id: 'powerbi', label: 'Tableaux de bord Power BI', cols: 'sm:grid-cols-2 lg:grid-cols-3' },
-  { id: 'automation', label: 'Automatisations n8n et IA', cols: 'md:grid-cols-2 lg:grid-cols-3' },
-] as const;
-
-const filters: { id: ProjectFilter; label: string }[] = [
-  { id: 'all', label: 'Tous' },
-  { id: 'web', label: 'Web' },
-  { id: 'powerbi', label: 'Power BI' },
-  { id: 'automation', label: 'Automatisations' },
-];
-
-interface Props {
-  filter: ProjectFilter;
-  setFilter: (f: ProjectFilter) => void;
-}
-
-/** Une démo a une adresse partageable : /#demo-web4 */
+/** Une démo a une adresse partageable : /#demo-auto4 */
 const fromHash = () => {
   const m = window.location.hash.match(/^#(demo|projet)-(\w+)$/);
   const project = m && projects.find((p) => p.id === m[2]);
@@ -33,10 +21,72 @@ const fromHash = () => {
 };
 
 const MailAgent = lazy(() => import('./demos/MailAgentDemo'));
+type Show = (p: Project, tab: DialogTab) => void;
 
-export default function Projects({ filter, setFilter }: Props) {
+/** Image du projet. Quand une vidéo existe, elle se lance sans le son au survol. */
+function Media({ p, show, className = '', zoom }: { p: Project; show: Show; className?: string; zoom?: boolean }) {
+  const wide = demos[p.id].video?.wide;
+  const ref = useRef<HTMLVideoElement>(null);
+  const play = (e: React.PointerEvent) => { if (e.pointerType === 'mouse') ref.current?.play().catch(() => undefined); };
+  return (
+    <button onClick={() => show(p, 'demo')} onPointerEnter={play} onPointerLeave={() => ref.current?.pause()} aria-label={`Lancer la démo de ${p.title}`} className={`group relative block w-full overflow-hidden bg-[#171717] ${className}`}>
+      {wide
+        ? <video ref={ref} src={wide.src} poster={wide.poster} muted loop playsInline preload="none" className={`absolute inset-0 h-full w-full object-contain ${zoom ? 'transition-transform duration-300 lg:scale-150 lg:group-hover:scale-100' : ''}`} />
+        : <img src={p.image} alt="" loading="lazy" className={`absolute inset-0 h-full w-full ${p.category === 'web' ? 'object-cover object-top' : 'object-contain p-3'} ${p.id === 'auto3' ? 'hue-rotate-180 invert' : ''}`} />}
+      <span className="absolute bottom-4 left-4 grid size-12 place-items-center rounded-md bg-electric text-white transition-transform group-hover:scale-110"><Play size={20} fill="currentColor" /></span>
+    </button>
+  );
+}
+
+function Actions({ p, show }: { p: Project; show: Show }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <button onClick={() => show(p, 'demo')} className="btn btn-primary">Lancer la démo</button>
+      <button onClick={() => show(p, 'details')} className="btn btn-ghost">Détails</button>
+      {p.github && p.category === 'web' && <a href={p.github} target="_blank" rel="noreferrer" className="btn px-2 text-link hover:text-white"><Github size={17} /> Code</a>}
+    </div>
+  );
+}
+
+/* Sur grand écran, chaque fiche se pose sur la précédente, qui recule. */
+function LeadCard({ p, i, show, progress }: { p: Project; i: number; show: Show; progress: MotionValue<number> }) {
+  const still = useReducedMotion();
+  const last = i === lead.length - 1;
+  const span = last ? [0, 1] : [i / (lead.length - 1), (i + 1) / (lead.length - 1)];
+  const scale = useRange(progress, span, [1, last ? 1 : 0.92]);
+  const dim = useRange(progress, span, [0, last ? 0 : 0.8]);
+  return (
+    <li id={`project-card-${p.id}`} className="stack:sticky stack:top-[5.5rem] stack:h-[calc(100svh-7rem)] mb-6 stack:mb-10">
+      <motion.article style={still ? undefined : { scale }} className="relative flex h-full origin-top flex-col overflow-hidden border border-line bg-surface lg:grid lg:grid-cols-[1fr_1.35fr]">
+        <div className="order-2 flex flex-col p-6 sm:p-9 lg:order-1 lg:p-11">
+          <h3 className="text-[clamp(1.9rem,3.2vw,3.1rem)] leading-[1.12]">{p.title}</h3>
+          <p className="mt-5 text-lg leading-relaxed text-ice">{p.description}</p>
+          <p className="mb-7 mt-4 text-muted">{p.technologies.slice(0, 4).join(', ')}</p>
+          <div className="mt-auto"><Actions p={p} show={show} /></div>
+        </div>
+        <Media zoom p={p} show={show} className="order-1 aspect-video lg:order-2 lg:aspect-auto lg:h-full" />
+        <motion.div aria-hidden="true" style={{ opacity: still ? 0 : dim }} className="pointer-events-none absolute inset-0 bg-black max-lg:hidden" />
+      </motion.article>
+    </li>
+  );
+}
+
+function Small({ p, show }: { p: Project; show: Show }) {
+  return (
+    <li id={`project-card-${p.id}`} className="flex flex-col">
+      <Media p={p} show={show} className="aspect-video" />
+      <h3 className="mt-5 text-[1.75rem] leading-[1.15]">{p.title}</h3>
+      <p className="mb-5 mt-3 max-w-[34rem] leading-relaxed text-muted">{p.description}</p>
+      <div className="mt-auto"><Actions p={p} show={show} /></div>
+    </li>
+  );
+}
+
+export default function Projects() {
   const [open, setOpen] = useState(fromHash);
   const opener = useRef<HTMLElement | null>(null);
+  const pile = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll({ target: pile, offset: ['start start', 'end end'] });
 
   // Le bouton Retour du navigateur ferme la démo.
   useEffect(() => {
@@ -56,7 +106,7 @@ export default function Projects({ filter, setFilter }: Props) {
     opener.current = null;
   }, [open]);
 
-  const show = (project: Project, tab: DialogTab) => {
+  const show: Show = (project, tab) => {
     const url = `#${tab === 'demo' ? 'demo' : 'projet'}-${project.id}`;
     if (open) {
       history.replaceState(history.state, '', url);
@@ -73,91 +123,45 @@ export default function Projects({ filter, setFilter }: Props) {
   };
 
   return (
-    <section id="projects" className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id="projects-heading" className="text-4xl font-bold tracking-tight md:text-5xl">
-          Des projets à essayer
-        </h2>
-        <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-muted">
-          Chaque projet a sa démo, utilisable ici sans compte ni installation.
-        </p>
-
-        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
-          {filters.map((f) => (
-            <button key={f.id} id={`project-filter-${f.id}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className="btn btn-ghost">
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        {(filter === 'all' || filter === 'automation') && (
-          <div id="agent" className="mt-12 rounded-xl border-2 border-petrol bg-surface p-5 dark:border-line sm:p-8">
-            <h3 className="text-2xl font-semibold md:text-3xl">Donnez une consigne à mon agent e-mail</h3>
-            <p className="mb-6 mt-2 max-w-[65ch] leading-relaxed text-muted">
-              Il comprend la phrase, trouve l'adresse et rédige le message. Ici, tout est simulé : aucun e-mail ne part.
-            </p>
-            <Suspense fallback={<div className="min-h-[34rem] md:min-h-[26rem]" />}>
-              <MailAgent />
-            </Suspense>
-          </div>
-        )}
-
-        {groups
-          .filter((g) => filter === 'all' || filter === g.id)
-          .map((g) => (
-            <div key={g.id} className="mt-14">
-              <h3 className="text-2xl font-semibold md:text-3xl">{g.label}</h3>
-              <ul className={`mt-6 grid gap-x-8 gap-y-12 ${g.cols}`}>
-                {projects
-                  .filter((p) => p.category === g.id)
-                  .map((p, i) => {
-                    const lead = i === 0 && g.id !== 'powerbi';
-                    return (
-                    <li key={p.id} id={`project-card-${p.id}`} className={lead ? 'grid gap-x-8 md:col-span-full md:grid-cols-[1.55fr_1fr] md:items-center' : 'flex flex-col'}>
-                      <button
-                        onClick={() => show(p, 'demo')}
-                        aria-label={`Lancer la démo de ${p.title}`}
-                        className="cover group relative block w-full overflow-hidden rounded-xl border border-line bg-surface"
-                      >
-                        {p.image ? (
-                          <img
-                            src={p.image}
-                            alt=""
-                            loading="lazy"
-                            className={`aspect-[2/1] w-full ${p.category === 'automation' ? 'bg-[#1c1c1c] object-contain' : 'object-cover object-top'} ${p.id === 'auto3' ? '!bg-white' : ''}`}
-                          />
-                        ) : (
-                          <PowerBiCover id={p.id} />
-                        )}
-                        <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-mango text-[#10211f] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                          <Play size={22} fill="currentColor" />
-                        </span>
-                      </button>
-                      <div className="flex flex-1 flex-col">
-                      <h4 className={`mt-4 font-display font-semibold leading-snug ${lead ? 'text-2xl md:mt-0 md:text-4xl' : 'text-xl'}`}>{p.title.replace('Power BI Dashboard - ', '')}</h4>
-                      <p className={`mt-2 leading-relaxed text-muted ${lead ? 'md:mt-4 md:text-lg' : ''}`}>{p.description}</p>
-                      <p className="mt-3 text-[.9375rem] font-medium">{p.technologies.slice(0, 4).join(', ')}</p>
-                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-                        <button onClick={() => show(p, 'demo')} className="btn btn-primary btn-sm">Lancer la démo</button>
-                        <button onClick={() => show(p, 'details')} className="btn btn-ghost btn-sm">Détails</button>
-                        {p.github && p.category === 'web' && (
-                          <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-sm hover:text-link">
-                            <Github size={16} /> Code
-                          </a>
-                        )}
-                      </div>
-                      </div>
-                    </li>
-                    );
-                  })}
-              </ul>
-            </div>
-          ))}
+    <section id="projects" className="pt-16 md:pt-24">
+      <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+        <h2 id="projects-heading" className="title max-w-[60rem]">Agents IA et automatisations</h2>
+        <p className="mb-14 mt-5 max-w-[36rem] text-lg leading-relaxed text-ice md:text-xl">Chaque projet s'essaie ici, sans compte ni installation.</p>
+        <ul ref={pile}>{lead.map((p, i) => <LeadCard key={p.id} p={p} i={i} show={show} progress={scrollYProgress} />)}</ul>
       </div>
 
-      {open && (
-        <ProjectDialog key={open.project.id} project={open.project} tab={open.tab} onTab={(t) => show(open.project, t)} onClose={close} />
-      )}
+      <div id="agent" className="relative z-10 mt-16 bg-royal py-16 md:mt-24 md:py-24">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+          <h2 className="title">Donnez-lui une consigne</h2>
+          <p className="mb-9 mt-5 max-w-[40rem] text-lg leading-relaxed text-ice md:text-xl">
+            Cet agent e-mail comprend la phrase, trouve l'adresse et rédige le message. Ici tout est simulé, aucun e-mail ne part. <button className="font-bold underline underline-offset-4" onClick={() => show(byId('auto1'), 'details')}>Comment il fonctionne</button>
+          </p>
+          <div className="border border-line bg-black p-5 sm:p-8">
+            <Suspense fallback={<div className="min-h-[34rem] md:min-h-[26rem]" />}><MailAgent /></Suspense>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-[76rem] px-5 pt-24 sm:px-8 md:pt-32">
+        <h2 className="title">D'autres workflows n8n</h2>
+        <ul className="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">{rest.map((p) => <Small key={p.id} p={p} show={show} />)}</ul>
+
+        <h2 className="mt-28 text-3xl leading-tight md:text-5xl">Je développe aussi des applications web</h2>
+        <ul className="mt-8">
+          {web.map((p) => (
+            <li key={p.id} id={`project-card-${p.id}`} className="grid items-center gap-x-8 gap-y-4 border-t border-line py-6 md:grid-cols-[11rem_1fr_auto]">
+              <img src={p.image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top md:w-44" />
+              <div>
+                <h3 className="text-2xl leading-tight">{p.title}</h3>
+                <p className="mt-2 text-muted">{p.technologies.slice(0, 4).join(', ')}</p>
+              </div>
+              <Actions p={p} show={show} />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {open && <ProjectDialog key={open.project.id} project={open.project} tab={open.tab} onTab={(t) => show(open.project, t)} onClose={close} />}
     </section>
   );
 }
