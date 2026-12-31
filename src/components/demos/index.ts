@@ -122,7 +122,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/avis-clients-telephone.mp4',
       poster: '/videos/avis-clients-telephone.webp',
       wide: { src: '/videos/avis-clients-ordinateur.mp4', poster: '/videos/avis-clients-ordinateur.webp' },
-      caption: 'Le workflow en 21 secondes, avec le son et des sous-titres.',
+      caption: 'Le workflow en 23 secondes, avec une voix, le son et des sous-titres.',
     },
   },
 };
