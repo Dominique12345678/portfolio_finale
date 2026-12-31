@@ -53,7 +53,8 @@ Projets guidés réalisés pendant sa formation n8n Academy, avec des données f
 - n8n Academy N8N102, Integrations: APIs & Connected Workflows (30 décembre 2026) : https://learn.n8n.io/certificates/fb8aec1f10ff4d9daa9398538129477b
 - n8n Academy QS101, n8n Quickstart (29 décembre 2026) : https://learn.n8n.io/certificates/2fbd453590fd459db9fda3eb897efb71
 - n8n Academy N8N101, Essentials: Your First Workflows (28 décembre 2026) : https://learn.n8n.io/certificates/028937bc5c2c49d18bf5907ae368ad3e
-- Start Writing Prompts like a Pro (Vanderbilt University)
+- Start Writing Prompts like a Pro (Google)
+- IBM Data Science Professional Certificate, avec ses cours, et Generative AI: Elevate Your Data Science Career (IBM)
 
 **Compétences Techniques :**
 - Langages : Python, PHP, SQL, Java, JavaScript, HTML5, CSS3 (Tailwind CSS)
