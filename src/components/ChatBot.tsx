@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { certifications, otherCertifications, personalInfo, projects } from '../data';
+import { suggestedQuestions } from '../questions';
 
 /** Affiche le gras, les puces et les liens des réponses. */
 function rich(text: string) {
@@ -29,12 +30,6 @@ export default function ChatBot() {
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const suggestedQuestions = [
-    "Quels agents IA a-t-il créés ?",
-    "Combien de certifications a-t-il ?",
-    "Où télécharger son CV ?",
-    "Comment le contacter directement ?"
-  ];
 
   useEffect(() => {
     if (scrollRef.current) {
