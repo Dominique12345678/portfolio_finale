@@ -1,8 +1,8 @@
-import { Project, Experience, Certification, Education, Service } from './types';
+import type { Project, Experience, Certification, Education, Service } from './types';
 
 export const personalInfo = {
   name: 'Yao Dominique KOTO',
-  title: 'Créateur d\'agents IA et d\'automatisations n8n',
+  title: 'Spécialiste automatisation et agents IA',
   avatar: '/images/portrait.webp',
   phone: '+228 91 69 69 23 / 97 26 68 10',
   email: 'kotoyaodominique@gmail.com',
@@ -21,7 +21,8 @@ export const experiences: Experience[] = [
     description: [
       "Conception et déploiement d'un système de veille commerciale et technologique automatique.",
       "Intégration d'agents d'automatisation n8n et de scripts Python pour collecter, analyser et synthétiser des opportunités d'affaires.",
-      "Mise en place de notifications automatiques structurées par email et sur les canaux internes pour les équipes commerciales."
+      "Mise en place de notifications automatiques structurées par email et sur les canaux internes pour les équipes commerciales.",
+      "Participation au système de présence et de contrôle d'accès par QR code."
     ],
     skills: ['n8n', 'Python', 'Intelligence Artificielle', 'Google Sheets API', 'Automatisation']
   },
@@ -45,13 +46,20 @@ export const experiences: Experience[] = [
     description: [
       "Refonte complète du site web officiel de la TDE sous WordPress.",
       "Restructuration de l'architecture de l'information et optimisation de l'expérience utilisateur (UX/UI).",
-      "Développement de thèmes enfants personnalisés, configuration de plugins de sécurité et optimisation du SEO technique."
+      "Développement de thèmes enfants personnalisés, configuration de plugins de sécurité et optimisation du SEO technique.",
+      "Ajout d'un chatbot sur le site et développement de l'application Gestlab."
     ],
     skills: ['WordPress', 'PHP', 'HTML5 & CSS3', 'JavaScript', 'SEO technique', 'MySQL']
   }
 ];
 
 export const education: Education[] = [
+  {
+    id: 'edu0',
+    degree: "Master 1 - Systèmes d'Information",
+    school: 'LOMÉ BUSINESS SCHOOL',
+    period: '2026 - 2027'
+  },
   {
     id: 'edu1',
     degree: "Bachelor 3 - Systèmes d'Information",
