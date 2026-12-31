@@ -72,7 +72,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/veille-offres-telephone.mp4',
       poster: '/videos/veille-offres-telephone.webp',
       wide: { src: '/videos/veille-offres-ordinateur.mp4', poster: '/videos/veille-offres-ordinateur.webp' },
-      caption: 'Le workflow en 26 secondes, avec le son et des sous-titres.',
+      caption: 'Le workflow en 26 secondes, avec une voix, le son et des sous-titres.',
     },
   },
   auto5: {
@@ -82,7 +82,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/rivet-telephone.mp4',
       poster: '/videos/rivet-telephone.webp',
       wide: { src: '/videos/rivet-ordinateur.mp4', poster: '/videos/rivet-ordinateur.webp' },
-      caption: 'Le projet en 22 secondes, avec le son et des sous-titres.',
+      caption: 'Le projet en 25 secondes, avec une voix, le son et des sous-titres.',
     },
   },
   auto6: {
@@ -92,7 +92,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/pipeline-commandes-telephone.mp4',
       poster: '/videos/pipeline-commandes-telephone.webp',
       wide: { src: '/videos/pipeline-commandes-ordinateur.mp4', poster: '/videos/pipeline-commandes-ordinateur.webp' },
-      caption: 'Le workflow en 21 secondes, avec le son et des sous-titres.',
+      caption: 'Le workflow en 23 secondes, avec une voix, le son et des sous-titres.',
     },
   },
   auto7: {
@@ -102,7 +102,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/webhook-commandes-telephone.mp4',
       poster: '/videos/webhook-commandes-telephone.webp',
       wide: { src: '/videos/webhook-commandes-ordinateur.mp4', poster: '/videos/webhook-commandes-ordinateur.webp' },
-      caption: 'Le workflow en 21 secondes, avec le son et des sous-titres.',
+      caption: 'Le workflow en 24 secondes, avec une voix, le son et des sous-titres.',
     },
   },
   auto8: {
@@ -112,7 +112,7 @@ export const demos: Record<string, DemoEntry> = {
       src: '/videos/rapports-ventes-telephone.mp4',
       poster: '/videos/rapports-ventes-telephone.webp',
       wide: { src: '/videos/rapports-ventes-ordinateur.mp4', poster: '/videos/rapports-ventes-ordinateur.webp' },
-      caption: 'Le workflow en 21 secondes, avec le son et des sous-titres.',
+      caption: 'Le workflow en 25 secondes, avec une voix, le son et des sous-titres.',
     },
   },
   auto9: {
