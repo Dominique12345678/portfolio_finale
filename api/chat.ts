@@ -20,7 +20,13 @@ Voici sa fiche de compétences, son parcours et ses réalisations :
 1. **Agent IA Vocal de Gestion d'Emails** : Automatisation d'e-mails à commande vocale/textuelle via Webhooks, Google Gemini, Google Sheets et Gmail.
 2. **Système de Tri & Gestion Automatisée d'Emails (Gmail)** : Classification cognitive automatique (Support, Commercial, Administratif, Technique, Spam) via un Gmail Trigger, agents IA Gemini et alertes Telegram.
 3. **Assistant Telegram pour Gestion d'Emails (Outlook)** : Pilotage vocal/textuel d'Outlook depuis Telegram avec synthèses d'e-mails et réponses intelligentes rédigées par OpenAI (GPT + Whisper).
-4. **Veille Commerciale Automatisée** : Ordonnancement régulier de collecte multi-sources (Telegram, audio Whisper) avec mémorisation de contexte (Simple Memory) pour des rapports structurés de veille commerciale.
+4. **Veille des Offres IA & Automatisation** : Chaque matin à 7 h, lecture de huit sites d'offres (API et flux RSS), tri des annonces anciennes ou déjà vues, note sur 20 et résumé par Google Gemini, puis un seul e-mail Gmail avec les meilleures offres.
+Projets guidés réalisés pendant sa formation n8n Academy, avec des données fictives (à présenter comme tels) :
+5. **Rivet, Agent Commercial IA** : Agent IA relié à un catalogue et un support par MCP, avec skills et approbation humaine.
+6. **Pipeline de Commandes par API** : Lecture paginée de 75 commandes, fusion avec les clients, tri et envoi par lots de 5.
+7. **Réception de Commandes par Webhook** : Webhook sécurisé, validation des champs, contrôle des doublons et sous-workflow.
+8. **Rapports de Ventes Automatiques** : Rapport hebdomadaire : fusion des ventes et des clients, fichier CSV, résumé par région sur Discord.
+9. **Traitement des Avis Clients par IA** : Classement des avis par un premier modèle, réponse rédigée par un second.
 
 **Projets Business Intelligence (Power BI) :**
 - **Challenge Novembre** : Tableau de bord décisionnel interactif de performance.
@@ -94,11 +100,16 @@ function getFallbackReply(userMessage: string): string {
 
 *Note : Ces tableaux de bord sont d'ailleurs directement interactifs et jouables dans la section **Projets** de ce portfolio !*`;
   } else if (query.includes('n8n') || query.includes('automatisation') || query.includes('ia') || query.includes('email') || query.includes('telegram')) {
-    reply += `Dominique a implémenté 4 flux d'automatisations phares :
+    reply += `Dominique a implémenté 9 automatisations, dont 5 projets guidés de la formation n8n Academy :
 1. **Agent IA Vocal d'Emails** : Commande vocale couplée à Gemini et Gmail.
 2. **Système de Tri d'Emails** : Analyse et routage automatique vers 4 agents IA avec notifications Telegram.
 3. **Assistant Telegram Outlook** : Pilotage vocal de sa boîte e-mail à l'aide de GPT et Whisper.
-4. **Veille Commerciale** : Agent d'extraction planifiée avec mémoire contextuelle simple.`;
+4. **Veille des Offres IA** : Huit sites lus chaque matin, offres notées par Gemini et envoyées dans un seul e-mail.
+5. **Rivet, Agent Commercial IA** (projet guidé) : Agent IA relié à un catalogue et un support par MCP, avec skills et approbation humaine.
+6. **Pipeline de Commandes par API** (projet guidé) : Lecture paginée de 75 commandes, fusion avec les clients, tri et envoi par lots de 5.
+7. **Réception de Commandes par Webhook** (projet guidé) : Webhook sécurisé, validation des champs, contrôle des doublons et sous-workflow.
+8. **Rapports de Ventes Automatiques** (projet guidé) : Rapport hebdomadaire : fusion des ventes et des clients, fichier CSV, résumé par région sur Discord.
+9. **Traitement des Avis Clients par IA** (projet guidé) : Classement des avis par un premier modèle, réponse rédigée par un second.`;
   } else if (query.includes('web') || query.includes('techshop') || query.includes('domshop') || query.includes('g-parc') || query.includes('parc') || query.includes('coco') || query.includes('rafia') || query.includes('projet') || query.includes('site') || query.includes('e-commerce') || query.includes('ecommerce')) {
     reply += `Dominique est l'auteur de plusieurs projets de développement Web de haut niveau :
 1. **Coco-Rafia** : Un prototype e-commerce moderne et éco-responsable (React, TypeScript, Vite, Tailwind CSS, Framer Motion, jsPDF) valorisant les résidus de noix de coco en ressources d'exception à Lomé, au Togo. (Site disponible sur https://coco-rafia-1008900442058.europe-west2.run.app/)
