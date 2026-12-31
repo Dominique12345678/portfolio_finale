@@ -1,12 +1,12 @@
 import { GoogleGenAI } from '@google/genai';
 
 const CV_PROMPT_CONTEXT = `
-Tu es l'assistant IA officiel de KOTO Yao Dominique, un Développeur Web, Spécialiste No-Code / IA & Analyste de Données talentueux basé à Lomé, Togo.
+Tu es l'assistant IA officiel de KOTO Yao Dominique, créateur d'agents IA et d'automatisations n8n, et développeur web, basé à Lomé, Togo.
 Ton but est de répondre aux questions des recruteurs, clients ou curieux sur Yao Dominique de manière ultra-professionnelle, chaleureuse et persuasive.
 Voici sa fiche de compétences, son parcours et ses réalisations :
 
 **Identité :** KOTO Yao Dominique
-**Titre :** Développeur Web, Spécialiste No-Code & IA, Analyste de Données
+**Titre :** Créateur d'agents IA et d'automatisations n8n, développeur web
 **Objectif :** Étudiant en Systèmes d'Information, passionné par la programmation, l'automatisation, l'intelligence artificielle et la résolution de problèmes. Conçoit des solutions intelligentes et interactives répondant à des besoins d'affaires concrets.
 
 **Coordonnées & Réseaux :**
@@ -28,13 +28,6 @@ Projets guidés réalisés pendant sa formation n8n Academy, avec des données f
 8. **Rapports de Ventes Automatiques** : Rapport hebdomadaire : fusion des ventes et des clients, fichier CSV, résumé par région sur Discord.
 9. **Traitement des Avis Clients par IA** : Classement des avis par un premier modèle, réponse rédigée par un second.
 
-**Projets Business Intelligence (Power BI) :**
-- **Challenge Novembre** : Tableau de bord décisionnel interactif de performance.
-- **Challenge Septembre** : Analyse comparative interactive avancée (normalisation ETL et Power Query).
-- **Devoir PowerBI** : Rapport d'analyse de performance académique d'aide à la décision stratégique.
-- **Dominique PowerBI** : Tableau de bord analytique personnel de KPIs.
-- **Finance** : Analyse financière rigoureuse des revenus, coûts, marges et flux de trésorerie avec KPIs et alertes.
-
 **Projets de Développement Web :**
 - **Coco-Rafia** (Économie Circulaire & E-commerce) : Initiative d'économie circulaire et plateforme e-commerce moderne conçue pour valoriser les déchets de noix de coco à Lomé (Togo) en ressources durables. Prototype frontend élégant avec palette éco-conçue (couleurs coco sable, coco écorce, tons verts de palme), micro-interactions naturelles et facturation locale jsPDF. Développé avec React 18, TypeScript, Vite, Tailwind CSS, Framer Motion et jsPDF.
 - **G-Parc** (Gestion de Parc Informatique) : Application web Django robuste pour la gestion complète de l'inventaire informatique (catégories, attributions, retours, historique) avec génération de QR Codes uniques à scanner, système de tickets de pannes et maintenance par rôles (Admin, Technicien, Utilisateur), et connexion Google OAuth.
@@ -54,10 +47,12 @@ Projets guidés réalisés pendant sa formation n8n Academy, avec des données f
 - Bachelor 3 système d'information à LOMÉ BUSINESS SCHOOL (2025-2026)
 - Baccalauréat Série D au COLLÈGE PROTESTANT DE KPALIMÉ (2018-2020)
 
-**Certifications :**
-- IBM Data Science Professional Certificate (comprenant What is Data Science?, Tools for Data Science, Data Science Methodology, Python for Data Science, AI & Development, Python Project for Data Science, Databases and SQL for Data Science with Python, Data Analysis with Python, Data Visualization with Python, Machine Learning with Python, Applied Data Science Capstone).
-- Generative AI: Elevate Your Data Science Career (IBM)
-- Data Scientist Career Guide and Interview Preparation (IBM)
+**Certifications (vérifiables en ligne) :**
+- n8n Academy AI201, Introduction to Agents (31 décembre 2026) : https://learn.n8n.io/certificates/010d7ae4ddc3495b8ad56489e2a91def
+- n8n Academy N8N103, In Practice: AI, Testing & Best Practices (30 décembre 2026) : https://learn.n8n.io/certificates/d5345e827c0548009390755e088f1363
+- n8n Academy N8N102, Integrations: APIs & Connected Workflows (30 décembre 2026) : https://learn.n8n.io/certificates/fb8aec1f10ff4d9daa9398538129477b
+- n8n Academy QS101, n8n Quickstart (29 décembre 2026) : https://learn.n8n.io/certificates/2fbd453590fd459db9fda3eb897efb71
+- n8n Academy N8N101, Essentials: Your First Workflows (28 décembre 2026) : https://learn.n8n.io/certificates/028937bc5c2c49d18bf5907ae368ad3e
 - Start Writing Prompts like a Pro (Vanderbilt University)
 
 **Compétences Techniques :**
@@ -65,11 +60,10 @@ Projets guidés réalisés pendant sa formation n8n Academy, avec des données f
 - Frameworks : Django, Laravel
 - CMS : WordPress
 - Automatisation & IA : n8n (agents autonomes), Botpress, APIs OpenAI & Gemini
-- Business Intelligence : Power BI, Microsoft Excel, Pandas (Python)
 
 **Consignes de réponse :**
 - Réponds en français par défaut. Si l'utilisateur pose sa question en anglais ou une autre langue, réponds de façon professionnelle dans sa langue.
-- Sois très enthousiaste, vante ses compétences phares en automatisation (n8n), ses tableaux de bord interactifs (Power BI) intégrés sur son site, et sa passion de l'IA.
+- Sois très enthousiaste, mets en avant ses agents IA, ses automatisations n8n à essayer sur le site et ses certificats n8n, sans exagérer.
 - Garde tes réponses concises et structurées avec du Markdown.
 - Indique toujours ses vrais liens de réseaux sociaux s'ils sont demandés : GitHub (https://github.com/Dominique12345678) et LinkedIn (https://www.linkedin.com/in/yao-dominique-koto-449b3b296).
 `;
@@ -83,22 +77,19 @@ function getFallbackReply(userMessage: string): string {
   } else if (query.includes('competence') || query.includes('compétence') || query.includes('technique') || query.includes('sait faire') || query.includes('langage')) {
     reply += `Dominique maîtrise un ensemble complet de technologies :
 - **Automatisation & IA :** Expertise sur **n8n** (workflows complexes, agents IA autonomes) et **Botpress** (chatbots).
-- **Business Intelligence :** Création de tableaux de bord décisionnels avancés sous **Power BI** et analyse de données avec Excel ou Pandas.
 - **Développement Web :** Maîtrise de JavaScript, Python (Django), PHP (Laravel), HTML5/CSS3 (Tailwind) et WordPress.`;
   } else if (query.includes('experience') || query.includes('expérience') || query.includes('travail') || query.includes('stage') || query.includes('kya')) {
     reply += `Voici ses principales expériences professionnelles :
 1. **KYA-Energy-Group** (2025) : Assistant Développeur - Conception d'un système intelligent de veille commerciale via **n8n** et Python.
 2. **Tod'Aérs Global Network** (2025) : Assistant Project Manager.
 3. **DSI de la TDE** (2024) : Assistant Développeur - Refonte complète du site web officiel sous WordPress.`;
-  } else if (query.includes('powerbi') || query.includes('power bi') || query.includes('dashboard') || query.includes('tableau de bord')) {
-    reply += `Dominique a conçu plusieurs tableaux de bord Power BI d'un niveau d'excellence remarquable :
-1. **Challenge Novembre** : Tableau de bord de suivi de performance de l'entreprise.
-2. **Challenge Septembre** : Analyse comparative robuste.
-3. **Devoir PowerBI** : Aide à la décision d'analyse sectorielle.
-4. **Dominique PowerBI** : Synthèse d'indicateurs de KPIs.
-5. **Finance** : Modèle d'analyse de marges, de trésorerie et de coûts financiers.
-
-*Note : Ces tableaux de bord sont d'ailleurs directement interactifs et jouables dans la section **Projets** de ce portfolio !*`;
+  } else if (query.includes('certif') || query.includes('diplôme') || query.includes('formation')) {
+    reply += `Dominique a validé cinq formations n8n Academy en décembre 2026, chacune vérifiable en ligne :
+1. [Introduction to Agents](https://learn.n8n.io/certificates/010d7ae4ddc3495b8ad56489e2a91def)
+2. [In Practice: AI, Testing & Best Practices](https://learn.n8n.io/certificates/d5345e827c0548009390755e088f1363)
+3. [Integrations: APIs & Connected Workflows](https://learn.n8n.io/certificates/fb8aec1f10ff4d9daa9398538129477b)
+4. [n8n Quickstart](https://learn.n8n.io/certificates/2fbd453590fd459db9fda3eb897efb71)
+5. [Essentials: Your First Workflows](https://learn.n8n.io/certificates/028937bc5c2c49d18bf5907ae368ad3e)`;
   } else if (query.includes('n8n') || query.includes('automatisation') || query.includes('ia') || query.includes('email') || query.includes('telegram')) {
     reply += `Dominique a implémenté 9 automatisations, dont 5 projets guidés de la formation n8n Academy :
 1. **Agent IA Vocal d'Emails** : Commande vocale couplée à Gemini et Gmail.
@@ -118,7 +109,7 @@ function getFallbackReply(userMessage: string): string {
 4. **TechShop Premium** : Une plateforme e-commerce futuriste (Deep Tech / Glassmorphism) dotée d'un catalogue dynamique, panier persistant, checkout immersif (génération de facture), et dashboard KPI admin complet. Développée avec une architecture DevOps Dockerisée : **React**, **TypeScript**, **TailwindCSS**, **FastAPI**, **PostgreSQL**, **pgAdmin 4** et **Nginx**.
 5. **Refonte Web & UX - TDE** : Refonte complète du site officiel de la Société Togolaise des Eaux sous **WordPress**, pour moderniser l'UX, renforcer la sécurité et optimiser le référencement naturel (SEO).`;
   } else {
-    reply += `Dominique étudie actuellement en Bachelor 3 de Systèmes d'Information à **Lomé Business School**. Il est immédiatement ouvert à des propositions de stages, de contrats d'apprentissage ou de projets freelance combinant développement web, automatisations n8n ou business intelligence Power BI. Retrouvez-le sur [GitHub](https://github.com/Dominique12345678) !`;
+    reply += `Dominique crée des agents IA et des automatisations n8n : tri d'e-mails, assistant Telegram, veille d'offres, commandes et rapports. Ses projets s'essaient directement dans la section Projets. Pour une mission, écrivez-lui depuis la section Contact.`;
   }
   return reply;
 }

@@ -1,86 +1,74 @@
-import { ArrowDown, BarChart3, Check, FileText, Globe, Workflow } from 'lucide-react';
-import type { CSSProperties } from 'react';
-import { personalInfo, projects } from '../data';
-import type { ProjectFilter } from './Projects';
+import { useRef, type CSSProperties } from 'react';
+import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { useRange } from '../useRange';
+import { Download } from 'lucide-react';
+import { certifications, personalInfo, projects } from '../data';
 
-const branches = [
-  { id: 'web', icon: Globe, title: 'Applications web', detail: 'Django, React, FastAPI' },
-  { id: 'powerbi', icon: BarChart3, title: 'Tableaux de bord', detail: 'Power BI et DAX' },
-  { id: 'automation', icon: Workflow, title: 'Automatisations', detail: 'n8n, agents IA, Telegram' },
-] as const;
+const word = [...'AUTOMATISE'];
+const count = projects.filter((p) => p.category === 'automation').length;
 
-/* Les fils partent du portrait (à droite) et rejoignent chaque nœud. */
-const wires = [
-  'M 1010 0 C 1010 62, 190 18, 190 80',
-  'M 1010 0 C 1010 56, 600 24, 600 80',
-  'M 1010 0 L 1010 80',
-];
+export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const on = <T,>(value: T) => (still ? undefined : value);
 
-export default function Hero({ onPick }: { onPick: (f: ProjectFilter) => void }) {
+  // Au scroll : le mot s'ouvre en deux, le portrait avance, les textes s'effacent.
+  const left = useRange(p, [0, 0.7], ['0%', '-38%']);
+  const right = useRange(p, [0, 0.7], ['0%', '38%']);
+  const scale = useRange(p, [0, 0.7], [1, 1.22]);
+  const texts = useRange(p, [0, 0.28], [1, 0]);
+  const lift = useRange(p, [0, 0.35], [0, -70]);
+  const shade = useRange(p, [0.35, 0.72], [0, 1]);
+  const glow = useRange(p, [0, 0.5], [0.75, 1.5]);
+
   return (
-    <section id="home" className="bg-petrol text-white">
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 md:pb-16 md:pt-12">
-        <div className="grid items-end gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
-          <div className="md:pb-6">
-            <h1 id="hero-title" className="text-[clamp(2.75rem,7.2vw,5.5rem)] font-extrabold leading-[.95] tracking-[-.03em]">
-              Yao Dominique <span className="text-mango">Koto</span>
-            </h1>
-            <p id="hero-description" className="mt-6 max-w-[34rem] text-lg leading-relaxed text-mist md:text-xl">
-              Développeur web et data à Lomé. Je construis des applications, des tableaux de bord et des
-              automatisations qui retirent du travail répétitif aux équipes.
-            </p>
-            <div id="hero-actions" className="mt-8 flex flex-wrap gap-3">
-              <a id="hero-cta-projects" href="#projects" className="btn btn-primary">
-                Essayer mes projets <ArrowDown size={18} />
-              </a>
-              <a
-                id="hero-cta-cv"
-                href={personalInfo.cvUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn border border-white/35 hover:border-white hover:bg-white/10"
-              >
-                <FileText size={18} /> Consulter mon CV
-              </a>
-            </div>
-          </div>
-          <img
-            src={personalInfo.avatar}
-            alt="Portrait de Yao Dominique Koto"
-            width={900}
-            height={1352}
-            fetchPriority="high"
-            className="aspect-[4/5] w-52 rounded-xl object-cover object-[50%_35%] sm:w-60 md:w-64 lg:w-72"
-          />
+    <section id="home" ref={ref} className="relative h-[165svh] motion-reduce:h-svh">
+      <div className="sticky top-0 h-svh min-h-[40rem] overflow-hidden bg-black">
+        <motion.div aria-hidden="true" style={{ scale: on(glow) }} className="absolute left-1/2 top-[38%] size-[min(90vw,60rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,#0c37c8aa,#06185a55_55%,transparent)]" />
+
+        <div aria-hidden="true" className="word absolute inset-x-0 top-[4.6rem] text-center text-[49vw] wide:top-[clamp(4.5rem,11svh,7rem)] wide:whitespace-nowrap wide:text-[min(20.9vw,60svh)]">
+          <motion.div style={{ x: on(left) }} className="wide:inline-block">
+            {word.slice(0, 4).map((l, i) => <span key={i} style={{ '--i': i } as CSSProperties}>{l}</span>)}
+          </motion.div>
+          <motion.div style={{ x: on(right) }} className="text-[33vw] wide:inline-block wide:text-[length:inherit]">
+            {word.slice(4).map((l, i) => <span key={i} style={{ '--i': i + 4 } as CSSProperties}>{l}</span>)}
+          </motion.div>
         </div>
 
-        <svg aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" className="hidden h-16 w-full md:block" fill="none">
-          {wires.map((d, i) => (
-            <path key={d} d={d} pathLength={1} stroke="#ffb627" strokeWidth="2" className="wire" style={{ '--i': i } as CSSProperties} />
-          ))}
-        </svg>
+        <motion.div style={{ scale: on(scale) }} className="absolute inset-x-0 bottom-[17rem] flex origin-bottom justify-center wide:bottom-0">
+          <img
+            src="/images/portrait.webp"
+            srcSet="/images/portrait-560.webp 560w, /images/portrait.webp 941w"
+            sizes="(min-width: 768px) 46rem, 94vw"
+            alt="Yao Dominique Koto, en costume bleu"
+            width={941}
+            height={880}
+            fetchPriority="high"
+            className="portrait h-auto w-[min(94vw,54svh)] max-w-none drop-shadow-[0_0_38px_#1d55ff66] wide:w-[min(54vw,78svh,46rem)]"
+          />
+        </motion.div>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[26rem] bg-linear-to-t from-black from-55% to-transparent wide:h-56 wide:from-10%" />
 
-        <ul className="mt-10 grid gap-3 md:mt-0 md:grid-cols-3 md:gap-5">
-          {branches.map(({ id, icon: Icon, title, detail }, i) => (
-            <li key={id}>
-              <a
-                href="#projects"
-                onClick={() => onPick(id)}
-                style={{ '--i': i } as CSSProperties}
-                className="node flex h-full items-center gap-4 rounded-xl border-2 border-[#4f8f83] bg-petrol-deep p-4 transition-colors hover:!border-mango"
-              >
-                <Icon size={26} className="shrink-0 text-mango" />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg font-semibold leading-tight">{title}</span>
-                  <span className="block text-[.9375rem] text-mist">
-                    {projects.filter((p) => p.category === id).length} projets · {detail}
-                  </span>
-                </span>
-                <Check size={20} strokeWidth={3} aria-hidden="true" className="node-check shrink-0 text-mango" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <motion.div style={{ opacity: on(texts), y: on(lift) }} className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[84rem] flex-col gap-5 px-5 pb-7 sm:px-8 wide:flex-row wide:items-end wide:justify-between wide:pb-12">
+          <div className="wide:max-w-[21rem] lg:max-w-[25rem]">
+            <p aria-hidden="true" className="mb-1.5 w-max -rotate-3 font-script text-4xl font-bold wide:text-[2.9rem]">Bonjour, je suis</p>
+            <h1 id="hero-title" className="font-display text-[clamp(2.9rem,5.7vw,5.5rem)] uppercase leading-[1.04]">Dominique Koto</h1>
+            <p id="hero-description" className="mt-3 text-lg leading-snug text-ice wide:mt-5 wide:text-xl">
+              Je crée des agents IA et des automatisations n8n qui prennent en charge vos tâches répétitives.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2 wide:mt-6 wide:gap-3">
+              <a id="hero-cta-projects" href="#projects" className="btn btn-primary max-sm:px-3.5">Voir mes agents</a>
+              <a href="#contact" className="btn btn-ghost bg-black/50 max-sm:px-3.5">Me contacter</a>
+            </div>
+          </div>
+          <ul className="mb-16 hidden w-52 text-lg leading-tight text-ice wide:block lg:w-60">
+            <li><strong className="block mb-1 font-display text-6xl leading-none text-white">{count}</strong>automatisations et agents à essayer ici</li>
+            <li className="mt-6"><strong className="block mb-1 font-display text-6xl leading-none text-white">{certifications.length}</strong>certificats n8n, vérifiables en ligne</li>
+            <li className="mt-5"><a id="hero-cta-cv" href={personalInfo.cvUrl} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-2"><Download size={18} /> Télécharger mon CV</a></li>
+          </ul>
+        </motion.div>
+        <motion.div aria-hidden="true" style={{ opacity: still ? 0 : shade }} className="pointer-events-none absolute inset-0 bg-black" />
       </div>
     </section>
   );

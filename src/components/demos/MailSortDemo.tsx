@@ -43,7 +43,7 @@ export default function MailSortDemo() {
       <Track nodes={nodes} step={run.step} />
       <ul className="grid grid-cols-2 gap-2 md:grid-cols-4" aria-label="Branches">
         {branches.map((b) => (
-          <li key={b.id} className={`rounded-lg border-2 px-3 py-2 text-center font-semibold ${run.step > 1 && best?.id === b.id ? 'border-mango bg-mango text-[#10211f]' : 'border-line text-muted'}`}>{b.id}</li>
+          <li key={b.id} className={`rounded-lg border-2 px-3 py-2 text-center font-semibold ${run.step > 1 && best?.id === b.id ? 'border-spark bg-electric text-white' : 'border-line text-muted'}`}>{b.id}</li>
         ))}
       </ul>
       {run.done && (

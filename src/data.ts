@@ -2,12 +2,11 @@ import { Project, Experience, Certification, Education, Service } from './types'
 
 export const personalInfo = {
   name: 'Yao Dominique KOTO',
-  title: 'Développeur Web & Spécialiste No-Code / IA',
-  bio: "Étudiant en Systèmes d'Information, je suis animé par une forte passion pour la programmation, l'automatisation, l'intelligence artificielle et la résolution de problèmes. Je prends plaisir à concevoir des solutions performantes et à développer des outils intelligents répondant à des besoins concrets.",
-  avatar: '/images/profil.webp',
+  title: 'Créateur d\'agents IA et d\'automatisations n8n',
+  avatar: '/images/portrait.webp',
   phone: '+228 91 69 69 23 / 97 26 68 10',
   email: 'kotoyaodominique@gmail.com',
-  address: 'Lomé, Tokoin Doumasséssé, Togo',
+  address: 'Lomé, Togo',
   linkedin: 'https://www.linkedin.com/in/yao-dominique-koto-449b3b296',
   github: 'https://github.com/Dominique12345678',
   cvUrl: '/cv/cv.pdf',
@@ -58,7 +57,7 @@ export const education: Education[] = [
     degree: "Bachelor 3 - Systèmes d'Information",
     school: 'LOMÉ BUSINESS SCHOOL',
     period: '2025 - 2026',
-    details: "Formation avancée axée sur la gestion des infrastructures informatiques, la conception de bases de données relationnelles, la programmation d'applications d'entreprise, l'analyse décisionnelle et la gouvernance IT."
+    details: "Formation avancée axée sur la gestion des infrastructures informatiques, la conception de bases de données relationnelles, la programmation d'applications d'entreprise et la gouvernance IT."
   },
   {
     id: 'edu2',
@@ -71,117 +70,45 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    id: 'ibm-ds-prof',
-    title: 'IBM Data Science Professional Certificate',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/IBM Data Science Professional Certificate.webp',
-    credentialUrl: '#'
+    id: 'ai201',
+    title: 'Introduction to Agents',
+    issuer: 'n8n',
+    date: '31 décembre 2026',
+    details: 'Agents IA : outils, MCP, skills, approbations et tests.',
+    credentialUrl: 'https://learn.n8n.io/certificates/010d7ae4ddc3495b8ad56489e2a91def'
   },
   {
-    id: 'applied-ds-capstone',
-    title: 'Applied Data Science Capstone',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Applied Data Science Capstone.webp',
-    credentialUrl: '#'
+    id: 'n8n103',
+    title: 'In Practice: AI, Testing & Best Practices',
+    issuer: 'n8n',
+    date: '30 décembre 2026',
+    details: 'IA dans les workflows, tests et bonnes pratiques.',
+    credentialUrl: 'https://learn.n8n.io/certificates/d5345e827c0548009390755e088f1363'
   },
   {
-    id: 'ml-python',
-    title: 'Machine Learning with Python',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Machine Learning with Python.webp',
-    credentialUrl: '#'
+    id: 'n8n102',
+    title: 'Integrations: APIs & Connected Workflows',
+    issuer: 'n8n',
+    date: '30 décembre 2026',
+    details: 'API, webhooks, pagination et sous-workflows.',
+    credentialUrl: 'https://learn.n8n.io/certificates/fb8aec1f10ff4d9daa9398538129477b'
   },
   {
-    id: 'data-viz-python',
-    title: 'Data Visualization with Python',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Data Visualization with Python.webp',
-    credentialUrl: '#'
+    id: 'qs101',
+    title: 'n8n Quickstart',
+    issuer: 'n8n',
+    date: '29 décembre 2026',
+    details: 'Prise en main : données, fusion, calculs et rapports automatiques.',
+    credentialUrl: 'https://learn.n8n.io/certificates/2fbd453590fd459db9fda3eb897efb71'
   },
   {
-    id: 'data-analysis-python',
-    title: 'Data Analysis with Python',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Data Analysis with Python.webp',
-    credentialUrl: '#'
+    id: 'n8n101',
+    title: 'Essentials: Your First Workflows',
+    issuer: 'n8n',
+    date: '28 décembre 2026',
+    details: 'Les bases : déclencheurs, données et premiers workflows.',
+    credentialUrl: 'https://learn.n8n.io/certificates/028937bc5c2c49d18bf5907ae368ad3e'
   },
-  {
-    id: 'db-sql-python',
-    title: 'Databases and SQL for Data Science with Python',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Databases and SQL for Data Science with Python.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'python-project-ds',
-    title: 'Python Project for Data Science',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Python Project for Data Science.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'python-ds-ai',
-    title: 'Python for Data Science, AI & Development',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Python for Data Science, AI & Development.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'ds-methodology',
-    title: 'Data Science Methodology',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Data Science Methodology.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'tools-ds',
-    title: 'Tools for Data Science',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Tools for Data Science.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'what-is-ds',
-    title: 'What is Data Science?',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/What is Data Science.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'gen-ai-elevate-ds',
-    title: 'Generative AI: Elevate Your Data Science Career',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/GenerativeAIElevateYourDataScienceCareer.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'ds-career-guide',
-    title: 'Data Scientist Career Guide and Interview Preparation',
-    issuer: 'IBM',
-    date: '2024',
-    image: '/images/Data Scientist Career Guide and Interview Preparation.webp',
-    credentialUrl: '#'
-  },
-  {
-    id: 'writing-prompts-pro',
-    title: 'Start Writing Prompts like a Pro',
-    issuer: 'Vanderbilt University',
-    date: '2024',
-    image: '/images/Start Writing Prompts like a Pro.webp',
-    credentialUrl: '#'
-  }
 ];
 
 export const projects: Project[] = [
@@ -289,70 +216,7 @@ export const projects: Project[] = [
     demo: '#'
   },
 
-  // --- POWER BI PROJECTS ---
-  {
-    id: 'pbi1',
-    title: "Power BI Dashboard - Challenge Novembre",
-    category: 'powerbi',
-    description: "Tableau de bord décisionnel interactif développé dans le cadre du Challenge de Novembre, offrant une analyse holistique d'indicateurs de performance.",
-    technologies: ['Power BI', 'DAX', 'Power Query', 'Modélisation en Étoile'],
-    difficulty: "Structuration de tables de données brutes complexes et création de mesures DAX de Time Intelligence.",
-    solution: "Mise au point d'un modèle de données optimisé et de visualisations interactives facilitant l'aide à la décision stratégique.",
-    featured: true,
-    embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=65457f6b-a2ce-4b6b-93d0-97f3fdba8fa9&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659',
-    demo: 'https://app.powerbi.com/reportEmbed?reportId=65457f6b-a2ce-4b6b-93d0-97f3fdba8fa9&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659'
-  },
-  {
-    id: 'pbi2',
-    title: "Power BI Dashboard - Challenge Septembre",
-    category: 'powerbi',
-    description: "Visualisation avancée de données pour le Challenge de Septembre, axée sur l'analyse comparative et l'exploration interactive.",
-    technologies: ['Power BI', 'DAX', 'Modélisation ETL', 'Data Viz'],
-    difficulty: "Croisement de plusieurs fichiers plats et gestion d'une granularité temporelle variable.",
-    solution: "Normalisation via Power Query et conception de graphiques épurés facilitant la détection instantanée de tendances.",
-    featured: true,
-    embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=bd5d80c3-23a1-4e37-91e6-bfa511a0a935&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659',
-    demo: 'https://app.powerbi.com/reportEmbed?reportId=bd5d80c3-23a1-4e37-91e6-bfa511a0a935&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659'
-  },
-  {
-    id: 'pbi3',
-    title: "Power BI Dashboard - Devoir Académique",
-    category: 'powerbi',
-    description: "Rapport d'analyse de performance décisionnelle élaboré dans un cadre académique structuré avec analyses sectorielles.",
-    technologies: ['Power BI', 'ETL', 'DAX Avancé', 'Analyse Statistique'],
-    difficulty: "Intégration de critères métiers spécifiques et contraintes de rigueur analytique.",
-    solution: "Élaboration de calculs DAX imbriqués pour simuler différents scénarios de croissance et présenter des conclusions claires.",
-    featured: false,
-    embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=186a5280-f468-473d-82dd-910b9d23f88d&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659',
-    demo: 'https://app.powerbi.com/reportEmbed?reportId=186a5280-f468-473d-82dd-910b9d23f88d&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659'
-  },
-  {
-    id: 'pbi4',
-    title: "Power BI Dashboard - Dominique Portfolio",
-    category: 'powerbi',
-    description: "Tableau de bord analytique personnel synthétisant des indicateurs de gestion globale et d'évaluation opérationnelle.",
-    technologies: ['Power BI', 'Dax Studio', 'Power Query Online'],
-    difficulty: "Présenter de manière lisible des jeux de données denses et multidimensionnels.",
-    solution: "Utilisation de filtres dynamiques synchronisés et d'une palette de couleurs professionnelle respectant les standards UX/UI.",
-    featured: false,
-    embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=9003098b-be19-4e9f-8666-0c31302ddfe9&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659',
-    demo: 'https://app.powerbi.com/reportEmbed?reportId=9003098b-be19-4e9f-8666-0c31302ddfe9&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659'
-  },
-  {
-    id: 'pbi5',
-    title: "Power BI Dashboard - Finance & KPIs",
-    category: 'powerbi',
-    description: "Analyse financière rigoureuse des revenus, coûts, marges et flux de trésorerie avec des indicateurs visuels d'alerte.",
-    technologies: ['Power BI', 'DAX Financier', 'Modèle de données en Flocon'],
-    difficulty: "Modélisation de structures financières complexes et de bilans comptables.",
-    solution: "Création d'indicateurs de performance clés (KPIs) avec alertes de couleur dynamiques basées sur l'atteinte d'objectifs mensuels.",
-    featured: true,
-    embedUrl: 'https://app.powerbi.com/reportEmbed?reportId=bd9054b9-c6a2-4ddc-b72c-052b507b9048&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659',
-    demo: 'https://app.powerbi.com/reportEmbed?reportId=bd9054b9-c6a2-4ddc-b72c-052b507b9048&autoAuth=true&ctid=508f3760-9c3f-477a-a0bb-dda3c3b95659'
-  },
-
-  // --- AUTOMATIONS ---
-  {
+    {
     id: 'auto1',
     title: "Agent IA Vocal de Gestion d'Emails",
     category: 'automation',
@@ -593,57 +457,25 @@ export const projects: Project[] = [
 
 export const services: Service[] = [
   {
-    id: 'srv1',
-    title: 'Développement Web Moderne',
-    description: 'Conception et développement de sites vitrines, portails et applications web rapides, esthétiques, réactifs et optimisés pour le référencement.',
-    iconName: 'Globe',
-    features: ['Responsive Design', 'Optimisation SEO & Performances', 'Intégration CMS (WordPress, Laravel, Django)', 'Sécurisation des données']
+    id: 'agents',
+    title: 'Agents IA',
+    description: "Un assistant qui comprend la demande, cherche dans vos outils et répond. Il attend votre accord avant une action sensible."
   },
   {
-    id: 'srv2',
-    title: 'Automatisation & Pipelines n8n',
-    description: "Élimination des tâches répétitives par la création de workflows d'automatisation fluides connectant vos outils quotidiens.",
-    iconName: 'Cpu',
-    features: ['Scraping & Veille automatique', 'Sychronisation de bases de données', 'Automatisation de rapports', 'Webhooks & Intégration API']
+    id: 'workflows',
+    title: 'Workflows n8n',
+    description: "Les tâches répétitives s'enchaînent seules : e‑mails, rapports, commandes, veille. Vous êtes prévenu si quelque chose échoue."
   },
   {
-    id: 'srv3',
-    title: 'Chatbots Conversationnels IA',
-    description: 'Création de chatbots intelligents sur mesure pour vos sites web ou applications de messagerie, disponibles 24h/24 pour guider vos utilisateurs.',
-    iconName: 'MessageSquareCode',
-    features: ['Botpress & IA générative', 'Intégration WhatsApp & Web', 'Qualification de prospects', 'Passage fluide à un agent humain']
+    id: 'chatbots',
+    title: 'Chatbots',
+    description: "Sur Telegram, WhatsApp ou votre site, il répond aux questions courantes et passe la main quand il le faut."
   },
   {
-    id: 'srv4',
-    title: 'Analyse & Visualisation de Données',
-    description: 'Transformation de vos fichiers Excel et bases de données brutes en tableaux de bord visuels et dynamiques pour éclairer vos décisions.',
-    iconName: 'BarChart3',
-    features: ['Modélisation Power BI', 'Formules Excel avancées', 'Scripts de nettoyage Python', 'Rapports automatisés']
+    id: 'api',
+    title: 'Connexions API',
+    description: "Vos applications échangent leurs données par API et webhooks, avec contrôle des doublons et des erreurs."
   }
-];
-
-export const softSkills = [
-  "Esprit d'analyse et de résolution de problèmes",
-  "Travail en équipe et collaboration technique",
-  "Communication claire (profils techniques & non techniques)",
-  "Autonomie et sens de l'initiative",
-  "Adaptabilité et apprentissage rapide",
-  "Gestion du temps et respect des délais",
-  "Orientation solution et résultats"
-];
-
-export const qualities = [
-  "Capacité d'apprentissage rapide",
-  "Adaptabilité",
-  "Créatif",
-  "Assiduité"
-];
-
-export const hobbies = [
-  { name: 'Basket-ball', icon: 'Dribbble' },
-  { name: 'Jeux vidéo', icon: 'Gamepad2' },
-  { name: 'Anime & Manga', icon: 'Tv' },
-  { name: 'Musique', icon: 'Music' }
 ];
 
 export const resources = [

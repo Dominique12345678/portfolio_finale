@@ -49,7 +49,7 @@ export default function MailAgentDemo() {
           <h3 className="text-lg font-semibold">Feuille « Contacts »</h3>
           <ul className="mt-2 divide-y divide-line">
             {contacts.map((c) => (
-              <li key={c.email} className={`flex flex-wrap justify-between gap-x-4 px-2 py-2 ${run.step > 2 && contact === c ? 'bg-mango text-[#10211f]' : ''}`}>
+              <li key={c.email} className={`flex flex-wrap justify-between gap-x-4 px-2 py-2 ${run.step > 2 && contact === c ? 'bg-electric text-white' : ''}`}>
                 <span className="font-medium">{c.name}</span><span className="text-[.9375rem]">{c.email}</span>
               </li>
             ))}

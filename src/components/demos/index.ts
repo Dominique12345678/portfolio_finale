@@ -15,7 +15,6 @@ const LiveSite = lazy(() => import('./LiveSiteDemo'));
 const Parc = lazy(() => import('./ParcDemo'));
 const Shop = lazy(() => import('./ShopDemo'));
 const Stack = lazy(() => import('./StackDemo'));
-const PowerBi = lazy(() => import('./PowerBiDemo'));
 const VoiceMail = lazy(() => import('./MailAgentDemo'));
 const MailSort = lazy(() => import('./MailSortDemo'));
 const Telegram = lazy(() => import('./TelegramDemo'));
@@ -27,11 +26,6 @@ const SalesReport = lazy(() => import('./SalesReportDemo'));
 const Feedback = lazy(() => import('./FeedbackDemo'));
 
 const url = (id: string) => projects.find((p) => p.id === id)?.demo ?? '';
-const powerBi = (id: string): DemoEntry => ({
-  Demo: PowerBi,
-  note: "Démonstration avec des données fictives : elle montre la technique du projet, pas le rapport d'origine. Le vrai rapport s'ouvre avec un compte Microsoft professionnel ou scolaire.",
-  link: { label: 'Rapport original', href: url(id) },
-});
 const workflow = 'Simulation dans votre navigateur, avec des données fictives. Aucun message ne part, et des règles simples remplacent ici le modèle d\'IA du vrai workflow n8n.';
 
 /** Pour ajouter un projet : une entrée ici, avec le même id que dans data.ts. */
@@ -53,11 +47,6 @@ export const demos: Record<string, DemoEntry> = {
   },
   web3: { Demo: Shop, note: 'Version réduite de la boutique, avec des produits fictifs. Passez une commande, puis regardez-la arriver côté administration.' },
   web2: { Demo: Stack, note: "Simulation du trajet d'une requête entre les conteneurs. Les routes sont celles de l'API du projet, les données et les durées sont fictives." },
-  pbi1: powerBi('pbi1'),
-  pbi2: powerBi('pbi2'),
-  pbi3: powerBi('pbi3'),
-  pbi4: powerBi('pbi4'),
-  pbi5: powerBi('pbi5'),
   auto1: { Demo: VoiceMail, note: workflow },
   auto2: {
     Demo: MailSort,

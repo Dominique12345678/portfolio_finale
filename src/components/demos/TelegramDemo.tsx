@@ -40,7 +40,7 @@ export default function TelegramDemo() {
               <p>{mail.summary}</p>
             </div>
             {sent && (
-              <div className="pop ml-auto w-fit max-w-[85%] rounded-xl bg-petrol px-4 py-3 text-white">
+              <div className="pop ml-auto w-fit max-w-[85%] rounded-xl bg-royal px-4 py-3 text-white">
                 {sent.voice && <p className="flex items-center gap-2 font-medium"><Mic size={16} /> Message vocal</p>}
                 {(!sent.voice || run.step > 1) && <p>{sent.text}</p>}
               </div>
