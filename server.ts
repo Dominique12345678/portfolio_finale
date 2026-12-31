@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import dotenv from 'dotenv';
-import { CV_PROMPT_CONTEXT, getFallbackReply } from './src/assistant.js';
+import { CV_PROMPT_CONTEXT, getFallbackReply, getQuickReply } from './src/assistant.js';
 
 // Load environment variables
 dotenv.config();
@@ -63,6 +63,9 @@ app.post('/api/chat', async (req, res) => {
     return res.status(400).json({ error: 'Message vide.' });
   }
 
+  const quick = getQuickReply(userMessage);
+  if (quick) return res.json({ text: quick });
+
   // Fallback if Gemini client is not initialized
   if (!ai) {
     const reply = getFallbackReply(userMessage);
@@ -87,9 +90,9 @@ app.post('/api/chat', async (req, res) => {
       config: {
         systemInstruction: CV_PROMPT_CONTEXT,
         temperature: 0.7,
-        // Réflexion courte, et réponse de secours si Gemini dépasse 15 secondes.
+        // Réflexion courte, et réponse de secours si Gemini dépasse 10 secondes.
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        abortSignal: AbortSignal.timeout(15000),
+        abortSignal: AbortSignal.timeout(10000),
       }
     });
 
