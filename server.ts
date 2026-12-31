@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import dotenv from 'dotenv';
 import { CV_PROMPT_CONTEXT, getFallbackReply } from './src/assistant.js';
 
@@ -87,6 +87,9 @@ app.post('/api/chat', async (req, res) => {
       config: {
         systemInstruction: CV_PROMPT_CONTEXT,
         temperature: 0.7,
+        // Réflexion courte, et réponse de secours si Gemini dépasse 15 secondes.
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        abortSignal: AbortSignal.timeout(15000),
       }
     });
 
