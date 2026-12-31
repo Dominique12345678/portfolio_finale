@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { CV_PROMPT_CONTEXT, getFallbackReply } from '../src/assistant.js';
 
 // Lazy initialization of Gemini
@@ -58,6 +58,9 @@ export default async function handler(req: any, res: any) {
       config: {
         systemInstruction: CV_PROMPT_CONTEXT,
         temperature: 0.7,
+        // Réflexion courte, et réponse de secours si Gemini dépasse 15 secondes.
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        abortSignal: AbortSignal.timeout(15000),
       }
     });
 
