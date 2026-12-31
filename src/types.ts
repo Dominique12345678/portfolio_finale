@@ -29,9 +29,10 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
-  date: string;
+  image: string;
+  date?: string;
   details?: string;
-  credentialUrl: string;
+  credentialUrl?: string;
 }
 
 export interface Education {

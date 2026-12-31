@@ -71,6 +71,7 @@ export const education: Education[] = [
 export const certifications: Certification[] = [
   {
     id: 'ai201',
+    image: '/images/certificat-ai201.webp',
     title: 'Introduction to Agents',
     issuer: 'n8n',
     date: '31 décembre 2026',
@@ -79,6 +80,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'n8n103',
+    image: '/images/certificat-n8n103.webp',
     title: 'In Practice: AI, Testing & Best Practices',
     issuer: 'n8n',
     date: '30 décembre 2026',
@@ -87,6 +89,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'n8n102',
+    image: '/images/certificat-n8n102.webp',
     title: 'Integrations: APIs & Connected Workflows',
     issuer: 'n8n',
     date: '30 décembre 2026',
@@ -95,6 +98,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'qs101',
+    image: '/images/certificat-qs101.webp',
     title: 'n8n Quickstart',
     issuer: 'n8n',
     date: '29 décembre 2026',
@@ -103,12 +107,31 @@ export const certifications: Certification[] = [
   },
   {
     id: 'n8n101',
+    image: '/images/certificat-n8n101.webp',
     title: 'Essentials: Your First Workflows',
     issuer: 'n8n',
     date: '28 décembre 2026',
     details: 'Les bases : déclencheurs, données et premiers workflows.',
     credentialUrl: 'https://learn.n8n.io/certificates/028937bc5c2c49d18bf5907ae368ad3e'
   },
+];
+
+/** Certifications plus anciennes, affichées sous celles de n8n. */
+export const otherCertifications: Certification[] = [
+  { id: 'ibm-ds-prof', title: 'IBM Data Science Professional Certificate', issuer: 'IBM', image: '/images/IBM Data Science Professional Certificate.webp', date: '1er juillet 2026', credentialUrl: 'https://coursera.org/verify/professional-cert/B3LJESRJVQI2' },
+  { id: 'applied-ds-capstone', title: 'Applied Data Science Capstone', issuer: 'IBM', image: '/images/Applied Data Science Capstone.webp', date: '1er juillet 2026', credentialUrl: 'https://coursera.org/verify/8IL4RCRD7ACZ' },
+  { id: 'ml-python', title: 'Machine Learning with Python', issuer: 'IBM', image: '/images/Machine Learning with Python.webp', date: '30 juin 2026', credentialUrl: 'https://coursera.org/verify/N71M50TRQZHE' },
+  { id: 'data-viz-python', title: 'Data Visualization with Python', issuer: 'IBM', image: '/images/Data Visualization with Python.webp', date: '27 juin 2026', credentialUrl: 'https://coursera.org/verify/2JJQAN1YALF5' },
+  { id: 'data-analysis-python', title: 'Data Analysis with Python', issuer: 'IBM', image: '/images/Data Analysis with Python.webp', date: '26 juin 2026', credentialUrl: 'https://coursera.org/verify/XY8F91JIA2VD' },
+  { id: 'python-project-ds', title: 'Python Project for Data Science', issuer: 'IBM', image: '/images/Python Project for Data Science.webp', date: '22 juin 2026', credentialUrl: 'https://coursera.org/verify/E91DSCGZJ2QF' },
+  { id: 'gen-ai-elevate-ds', title: 'Generative AI: Elevate Your Data Science Career', issuer: 'IBM', image: '/images/GenerativeAIElevateYourDataScienceCareer.webp', date: '20 juin 2026', credentialUrl: 'https://coursera.org/verify/UXFHCXGJGIJX' },
+  { id: 'tools-ds', title: 'Tools for Data Science', issuer: 'IBM', image: '/images/Tools for Data Science.webp', date: '19 juin 2026', credentialUrl: 'https://coursera.org/verify/5ECSY488V3Y7' },
+  { id: 'ds-career-guide', title: 'Data Scientist Career Guide and Interview Preparation', issuer: 'IBM', image: '/images/Data Scientist Career Guide and Interview Preparation.webp', date: '19 juin 2026', credentialUrl: 'https://coursera.org/verify/CDMNKYX476GN' },
+  { id: 'db-sql-python', title: 'Databases and SQL for Data Science with Python', issuer: 'IBM', image: '/images/Databases and SQL for Data Science with Python.webp', date: '17 juin 2026', credentialUrl: 'https://coursera.org/verify/NA61S9QK12Y9' },
+  { id: 'python-ds-ai', title: 'Python for Data Science, AI & Development', issuer: 'IBM', image: '/images/Python for Data Science, AI & Development.webp', date: '15 juin 2026', credentialUrl: 'https://coursera.org/verify/6JU7YKUTV5P1' },
+  { id: 'ds-methodology', title: 'Data Science Methodology', issuer: 'IBM', image: '/images/Data Science Methodology.webp', date: '26 mai 2026', credentialUrl: 'https://coursera.org/verify/PVKHGVZKJPJE' },
+  { id: 'what-is-ds', title: 'What is Data Science?', issuer: 'IBM', image: '/images/What is Data Science.webp', date: '16 mai 2026', credentialUrl: 'https://coursera.org/verify/7S6RJ0CXOYUY' },
+  { id: 'writing-prompts-pro', title: 'Start Writing Prompts like a Pro', issuer: 'Google', image: '/images/Start Writing Prompts like a Pro.webp', date: '26 avril 2026', credentialUrl: 'https://coursera.org/verify/T9OR4YIIY44Q' },
 ];
 
 export const projects: Project[] = [
