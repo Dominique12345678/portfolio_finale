@@ -1,7 +1,7 @@
 export interface Project {
   id: string;
   title: string;
-  category: 'web' | 'nocode' | 'automation' | 'powerbi';
+  category: 'web' | 'automation';
   description: string;
   image?: string;
   technologies: string[];
@@ -30,8 +30,8 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  credentialUrl?: string;
-  image?: string;
+  details?: string;
+  credentialUrl: string;
 }
 
 export interface Education {
@@ -46,8 +46,6 @@ export interface Service {
   id: string;
   title: string;
   description: string;
-  iconName: string;
-  features: string[];
 }
 
 export interface ChatMessage {
