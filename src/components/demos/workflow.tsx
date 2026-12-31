@@ -25,7 +25,7 @@ export function Track({ nodes, step }: { nodes: Node[]; step: number }) {
             {i > 0 && <span aria-hidden="true" className={`hidden h-0.5 w-5 shrink-0 md:block ${step >= i ? 'bg-[var(--series-1)]' : 'bg-line'}`} />}
             <span
               className={`flex min-h-16 w-full flex-1 items-center justify-between gap-2 rounded-lg border-2 bg-surface px-3 py-2 transition-colors ${
-                state === 'active' ? 'border-mango' : state === 'done' ? 'border-[var(--series-1)]' : 'border-line'
+                state === 'active' ? 'border-spark' : state === 'done' ? 'border-[var(--series-1)]' : 'border-line'
               }`}
             >
               <span>
