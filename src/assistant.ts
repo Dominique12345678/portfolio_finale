@@ -1,4 +1,5 @@
 import { certifications, otherCertifications, personalInfo, projects } from './data.js';
+import { suggestedQuestions } from './questions.js';
 
 // Source unique de l'assistant : les chiffres, certificats et contacts viennent de data.ts.
 const SITE = 'https://portfolioyaodominiquekoto.vercel.app';
@@ -94,8 +95,12 @@ ${certs.map((c) => `- ${c.title} (${c.issuer}, ${c.date}) : ${c.credentialUrl}`)
 - Indique toujours ses vrais liens de réseaux sociaux s'ils sont demandés : GitHub (https://github.com/Dominique12345678) et LinkedIn (https://www.linkedin.com/in/yao-dominique-koto-449b3b296).
 `;
 
+/** Réponse immédiate aux questions proposées, sinon null. */
+export const getQuickReply = (message: string) =>
+  suggestedQuestions.includes(message.trim()) ? getFallbackReply(message) : null;
+
 export function getFallbackReply(userMessage: string): string {
-  let reply = "Bonjour ! Je suis ravi de vous aider. ";
+  let reply = '';
   const query = userMessage.toLowerCase();
   
   if (/combien|nombre/.test(query)) {
